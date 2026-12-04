@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+__pycache__
+**/__pycache__
+.env
+.env.*
+chroma_store
+logs
+.ipynb_checkpoints
+*.ipynb
