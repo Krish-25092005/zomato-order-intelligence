@@ -29,9 +29,22 @@ cancel rate (clean): 0.0653 | restaurants 240 | customers 1800
 interactions: 19694 sparsity: 0.9179 | tickets 600 | docs 18 | golden 16
 ```
 
-The initial data-generation check was performed with Python 3.13.5, NumPy 2.3.5
-and pandas 2.2.3; the target Python 3.12 environment must be checked locally.
-The generator's structural counts matched the brief.
+### Verified development environment
+
+The original data generator was successfully executed locally on 4 December 2026 using the following environment:
+
+| Component | Version |
+| --- | --- |
+| Python | 3.12.10 |
+| NumPy | 2.3.5 |
+| pandas | 2.2.3 |
+| Git | 2.56.1.windows.1 |
+| Operating system | Windows |
+| IDE | Visual Studio Code |
+
+All eight datasets were generated successfully. The generator's reported counts and cancellation rate matched the reference figures in the capstone specification.
+
+The original generator remains unchanged and retains its deterministic random seed of 2026. All subsequent randomised scripts will use seed 42.
 
 ## Repository layout
 
