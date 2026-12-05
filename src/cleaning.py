@@ -187,3 +187,84 @@ def validate_clean_orders(df):
     assert pd.api.types.is_numeric_dtype(
         df["order_value_inr"]
     ), "Order value is not numeric"
+
+
+
+def value_outlier_fences(train):
+    """Calculate IQR fences using training data only."""
+
+    q1 = train["order_value_inr"].quantile(0.25)
+    q3 = train["order_value_inr"].quantile(0.75)
+
+    iqr = q3 - q1
+
+    lower = q1 - 1.5 * iqr
+    upper = q3 + 1.5 * iqr
+
+    return float(lower), float(upper)
+
+
+def flag_outliers(train, test):
+    """Apply training-set IQR fences to both datasets."""
+
+    train = train.copy()
+    test = test.copy()
+
+    lower, upper = value_outlier_fences(train)
+
+    for df in (train, test):
+
+        df["is_value_outlier"] = (
+            (df["order_value_inr"] < lower)
+            | (df["order_value_inr"] > upper)
+        ).astype(int)
+
+    return train, test
+
+
+def get_imputation_values(train):
+    """Learn missing-value replacement values from training data."""
+
+    numeric_columns = [
+        "distance_km",
+        "prep_time_min",
+        "rider_load",
+    ]
+
+    values = {
+        column: float(train[column].median())
+        for column in numeric_columns
+    }
+
+    values["weather"] = train["weather"].mode().iloc[0]
+
+    return values
+
+
+def impute_train_test(train, test):
+    """Impute both datasets using training-set statistics only."""
+
+    train_imputed = train.copy()
+    test_imputed = test.copy()
+
+    values = get_imputation_values(train)
+
+    for column, value in values.items():
+
+        train_imputed[column] = (
+            train_imputed[column].fillna(value)
+        )
+
+        test_imputed[column] = (
+            test_imputed[column].fillna(value)
+        )
+
+    assert train_imputed.isna().sum().sum() == 0, (
+        "Missing values remain in training data"
+    )
+
+    assert test_imputed.isna().sum().sum() == 0, (
+        "Missing values remain in test data"
+    )
+
+    return train_imputed, test_imputed

@@ -6,8 +6,11 @@ No real Zomato data, policies or systems are used.
 
 ## Status
 
-Initial repository setup and data generation. Parts A–E are being implemented
-incrementally. This README and the dependency pins will be updated as each part is verified.
+Part A — Data foundation and statistical audit is complete.
+All cleaning, validation, splitting, imputation, aggregation,
+NumPy verification and statistical analysis checks have passed.
+
+Parts B–E will be implemented incrementally.
 
 ## Environment and reproduction
 
@@ -101,3 +104,52 @@ The original generator remains unchanged and retains its deterministic random se
 Train/test separation is enforced before fitting data statistics. Test data will
 not be used for tuning, model selection or threshold selection. The original
 generator will not be altered. Generated reports will quote only measured results.
+
+## Part A — Data Foundation and Statistical Audit
+
+Completed on 5 December 2026.
+
+### Reproduce Part A
+
+Run from the repository root using PowerShell:
+
+```powershell
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = "."
+python scripts/partA_clean_and_audit.py
+```
+
+### Verified results
+
+| Metric | Result |
+| --- | ---: |
+| Raw orders | 12400 |
+| Cleaned orders | 11960 |
+| Exact duplicates removed | 400 |
+| Impossible orders removed | 40 |
+| Training orders | 9568 |
+| Test orders | 2392 |
+| Training outliers | 124 |
+| Test outliers | 30 |
+| Missing values after imputation | 0 |
+| Unmatched restaurant records | 0 |
+| Unmatched customer records | 0 |
+| NumPy maximum percentage difference | 3.5527136788e-15 |
+| NumPy maximum mean matrix difference | 1.06581410364e-13 |
+| Mean training delivery time | 53.916607 minutes |
+
+All preprocessing statistics were learned exclusively from
+the training set. The held-out test set was not used to
+calculate outlier fences, imputation values, exploratory
+statistics or hypothesis tests.
+
+### Generated artifacts
+
+- data/train.csv
+- data/test.csv
+- data/train_imputed.csv
+- data/test_imputed.csv
+- reports/partA_data_audit.md
+
+The non-imputed split datasets retain their missing values
+for leakage-free preprocessing inside the Part B pipelines.
