@@ -6,11 +6,15 @@ No real Zomato data, policies or systems are used.
 
 ## Status
 
-Part A — Data foundation and statistical audit is complete.
-All cleaning, validation, splitting, imputation, aggregation,
-NumPy verification and statistical analysis checks have passed.
+Part A — Data foundation and statistical audit: Complete.
 
-Parts B–E will be implemented incrementally.
+Part B, Stage 1 — Delivery-time (ETA) regression: Complete.
+
+All seven regression algorithms have been trained and evaluated.
+The selected ElasticNet model achieved a 66.64% reduction
+in held-out test RMSE, exceeding the required 30% improvement.
+
+Part B Stages 2–3 and Parts C–E will be implemented incrementally.
 
 ## Environment and reproduction
 
@@ -153,3 +157,76 @@ statistics or hypothesis tests.
 
 The non-imputed split datasets retain their missing values
 for leakage-free preprocessing inside the Part B pipelines.
+
+## Part B — Stage 1: Delivery-Time (ETA) Regression
+
+Completed on 6 December 2026.
+
+### Models evaluated
+
+- Training-mean baseline
+- Linear Regression
+- K-Nearest Neighbours
+- Ridge Regression
+- Lasso Regression
+- ElasticNet
+- Random Forest
+- XGBoost
+
+### Final model performance
+
+| Metric | Result |
+| --- | ---: |
+| Training orders | 9568 |
+| Independent test orders | 2392 |
+| Training experiment configurations | 78 |
+| Selected model | ElasticNet |
+| Alpha | 0.005179474679231213 |
+| L1 ratio | 0.8 |
+| Baseline test RMSE | 14.749624 |
+| Final test RMSE | 4.920069 |
+| Final test MAE | 3.536703 |
+| Final test R2 | 0.888721 |
+| RMSE reduction | 66.642752% |
+| Required RMSE reduction | 30% |
+| Acceptance criterion | PASSED |
+| Saved model size | 3504 bytes |
+
+### Reproduce ETA regression
+
+Run from the repository root:
+
+```powershell
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = "."
+python scripts/partB_feature_checks.py
+python scripts/partB_eta.py --jobs 2
+python scripts/partB_eta_finalize.py
+```
+
+### Generated artifacts
+
+- src/features.py
+- scripts/partB_feature_checks.py
+- scripts/partB_eta.py
+- scripts/partB_eta_finalize.py
+- experiments/experiment_log.csv
+- reports/partB_eta_model.md
+- models/eta_pipeline.joblib
+
+### Key findings
+
+ElasticNet achieved the lowest fixed validation RMSE among
+the selected model-family configurations.
+
+Distance was the most influential predictive feature.
+Prediction errors increased with delivery distance.
+Orders with missing distance information had substantially
+higher prediction errors.
+
+All model selection was performed without consulting the
+held-out test dataset. Missing-value imputation and scaling
+were fitted inside the training pipelines.
+
+The dataset is synthetic; the reported performance does
+not establish real-world production accuracy.

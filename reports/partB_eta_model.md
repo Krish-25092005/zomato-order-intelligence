@@ -9,7 +9,7 @@ extra weight on large errors. The baseline predicts the mean ETA of the Part A
 training orders for every order. The success criterion is a reduction of at
 least 30% in held-out test RMSE relative to that baseline.
 
-The training-only comparisons are recorded below. Held-out test results and the final saved pipeline are added during final evaluation.
+The training-only comparisons are recorded below. Held-out test results and the final saved pipeline are documented in sections 8–10.
 
 ## 2. Feature engineering and leakage register
 
@@ -179,5 +179,74 @@ XGBoost early stopping: cap 800, patience 25, best iteration 177 (zero-based), r
 
 ## 7. Experiment tracking
 
-78 configurations logged, including all 20 random forest samples and all grid configurations. The reported fold SD uses population standard deviation. All test metrics remain blank until final reporting.
+78 configurations logged, including all 20 random forest samples and all grid configurations. The reported fold SD uses population standard deviation. All non-FINAL experiment rows retain blank test metrics; section 8 contains final reporting.
+
+## 8. Final held-out evaluation
+
+Locked model: **ElasticNet**, source experiment `ETA-042`, parameters `{"alpha": 0.005179474679231213, "l1_ratio": 0.8}`. Refit on all 9568 non-imputed training orders; 2392 independent test orders used for reporting only.
+
+| Metric | Value |
+| --- | --- |
+| Training-mean baseline prediction (min) | 53.916607 |
+| Baseline test RMSE (min) | 14.749624 |
+| Selected fixed validation RMSE (min) | 4.783241 |
+| FINAL test RMSE (min) | 4.920069 |
+| FINAL test MAE (min) | 3.536703 |
+| FINAL test R-squared | 0.888721 |
+| Test RMSE reduction (%) | 66.642752 |
+| Required reduction (%) | 30 |
+| Acceptance criterion | MET |
+
+Random Forest reporting-only comparison (same 80% fixed-fit model): OOB R-squared 0.868033, validation R-squared 0.867176, test R-squared 0.867265. Neither this result nor the baseline test RMSE was used to select a model. Only the FINAL row has test metrics.
+
+## 9. Residual and segment analysis
+
+Residual = actual minus predicted ETA. Mean residual: -0.041034 min; sample residual standard deviation (ddof=1): 4.920926 min. Positive residuals indicate underestimation.
+
+### By city
+
+| City | Orders | RMSE (min) | Residual SD (min) |
+| --- | --- | --- | --- |
+| Bengaluru | 518 | 4.628102 | 4.632409 |
+| Delhi | 450 | 4.740012 | 4.743106 |
+| Hyderabad | 426 | 4.934164 | 4.939390 |
+| Mumbai | 525 | 4.821524 | 4.826091 |
+| Pune | 473 | 5.463996 | 5.459281 |
+
+### By original distance
+
+| Distance segment | Orders | RMSE (min) | Residual SD (min) |
+| --- | --- | --- | --- |
+| Short (<= 3 km) | 950 | 3.601036 | 3.602932 |
+| Medium (> 3 and <= 7 km) | 1021 | 4.202344 | 4.197241 |
+| Long (> 7 km) | 330 | 5.581928 | 5.586192 |
+| Distance missing | 91 | 13.776705 | 13.825171 |
+
+Missing original distances are excluded from the three bands and reported separately, even though the fitted pipeline imputes missing inputs.
+
+Residual spread increases monotonically with distance (a widening pattern). Longer routes need more conservative ETA ranges.
+
+On this synthetic test set, a typical estimate is off by about 3.54 minutes in absolute error; RMSE is 4.92 minutes and penalises larger misses. Communicate estimates as approximate, not guaranteed delivery times.
+
+### Limitations
+
+The data are synthetic, and the model assumes kitchen preparation estimates and rider workload are available at prediction time; real-world traffic, changing operational conditions and unavailable inputs could reduce accuracy. The least reliable city by RMSE is Pune (5.46 min) and the least reliable distance segment is Distance missing (13.78 min, n=91); segment sizes and synthetic conditions limit generalisation.
+
+## 10. Saved pipeline and verification
+
+Artifact: `models/eta_pipeline.joblib`; size 3504 bytes (0.003504 MB, limit 25 MB). SHA-256: `7a9a36500e013de6cec6aab100b4a26117632e98d6d375f6fbaa6a069d8f6e28`.
+
+Training data SHA-256: `00e17bb4d25310fac693d2bebc54a64cba72cacb88742595b17b18d3ea43919d`. The saved FunctionTransformer retains the training restaurant counts. The pipeline also depends on the committed restaurant catalog and importable `src/features.py`; run from repository root.
+
+| Order ID | Predicted ETA (min) | Reloaded ETA (min) |
+| --- | --- | --- |
+| 100376 | 49.857560 | 49.857560 |
+| 105045 | 56.953982 | 56.953982 |
+| 105272 | 58.903656 | 58.903656 |
+| 104708 | 35.201334 | 35.201334 |
+| 101619 | 58.494951 | 58.494951 |
+
+Maximum absolute prediction difference after reloading: 0 min (tolerance 1e-9). Never load a joblib or pickle model from an untrusted source; deserialization can execute arbitrary code.
+
+Reproduce: run `python scripts/partB_eta.py --jobs 2` for training-only selection, then `python scripts/partB_eta_finalize.py` for final reporting. Run from repository root with PYTHONPATH set to the root.
 
