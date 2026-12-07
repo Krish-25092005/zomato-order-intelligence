@@ -1,0 +1,12 @@
+{
+  "model": "Weighted XGBoost",
+  "threshold": 0.61,
+  "source": "training_oof",
+  "data_version": "00e17bb4d25310fac693d2bebc54a64cba72cacb88742595b17b18d3ea43919d",
+  "false_negative_cost": 120,
+  "false_positive_cost": 15,
+  "oof_cost_per_1000": 5606.1872909699,
+  "oof_cost_at_0_5": 5944.816053511706,
+  "tie_break": "lowest threshold among equal minimum costs",
+  "comparison": "probability >= threshold"
+}

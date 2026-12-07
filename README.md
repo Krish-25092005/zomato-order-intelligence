@@ -9,12 +9,15 @@ No real Zomato data, policies or systems are used.
 Part A — Data foundation and statistical audit: Complete.
 
 Part B, Stage 1 — Delivery-time (ETA) regression: Complete.
-
-All seven regression algorithms have been trained and evaluated.
 The selected ElasticNet model achieved a 66.64% reduction
-in held-out test RMSE, exceeding the required 30% improvement.
+in held-out test RMSE, exceeding the required 30%.
 
-Part B Stages 2–3 and Parts C–E will be implemented incrementally.
+Part B, Stage 2 — Cancellation risk classifier: Complete.
+Weighted XGBoost was selected using stratified five-fold
+cross-validation and achieved a test PR-AUC of 0.334710.
+The business-cost-optimized threshold is 0.61.
+
+Part B Stage 3 and Parts C–E will be implemented incrementally.
 
 ## Environment and reproduction
 
@@ -230,3 +233,104 @@ were fitted inside the training pipelines.
 
 The dataset is synthetic; the reported performance does
 not establish real-world production accuracy.
+
+## Part B — Stage 2: Cancellation Risk Classifier
+
+Completed on 7 December 2026.
+
+### Models evaluated
+
+- Default Logistic Regression
+- Weighted Logistic Regression
+- SMOTE Logistic Regression
+- Weighted Random Forest
+- Weighted XGBoost
+
+All five approaches were evaluated using the same stratified
+five-fold cross-validation splits with random seed 42.
+SMOTE was applied only within the training folds.
+
+### Final model performance
+
+| Metric | Result |
+| --- | ---: |
+| Training orders | 9568 |
+| Training cancellations | 626 |
+| Test orders | 2392 |
+| Test cancellations | 157 |
+| Selected model | Weighted XGBoost |
+| Mean CV PR-AUC | 0.276948 |
+| CV PR-AUC standard deviation | 0.028192 |
+| No-skill test PR-AUC | 0.065635 |
+| Final test PR-AUC | 0.334710 |
+| Final test ROC-AUC | 0.797350 |
+| Optimized threshold | 0.61 |
+| Test precision | 0.220472 |
+| Test recall | 0.535032 |
+| Test F1-score | 0.312268 |
+| Threshold configurations | 91 |
+| Saved classifier size | 35950 bytes |
+
+### Business-cost optimization
+
+False negative cost: INR 120.
+False positive cost: INR 15.
+
+| Metric | Default threshold | Optimized threshold |
+| --- | ---: | ---: |
+| Threshold | 0.50 | 0.61 |
+| Training OOF cost per 1000 | 5944.816054 | 5606.187291 |
+| Test cost per 1000 | 5543.478261 | 5524.665552 |
+| Test false positives | 484 | 297 |
+| Test false negatives | 50 | 73 |
+
+Threshold optimization reduced training OOF cost by
+approximately 5.70% and held-out test cost by 0.34%.
+
+The threshold was selected exclusively from training
+out-of-fold predictions and was not adjusted using test data.
+
+### Explainability
+
+The five most important features according to mean absolute
+SHAP values were:
+
+1. Rider workload
+2. Cash on delivery
+3. Order value
+4. Delivery distance
+5. Promotion usage
+
+SHAP additivity was verified for the highest, median and
+lowest-risk test orders within an absolute tolerance of 1e-4.
+
+### Reproduce cancellation classification
+
+Run from the repository root:
+
+```powershell
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = "."
+python scripts/partB_cancel.py
+python scripts/partB_cancel_diagnostics.py
+```
+
+### Generated artifacts
+
+- scripts/partB_cancel.py
+- scripts/partB_cancel_diagnostics.py
+- experiments/cancel_cv.csv
+- experiments/cancel_oof.csv
+- experiments/cancel_threshold_sweep.csv
+- reports/partB_cancel_risk.md
+- models/cancel_pipeline.joblib
+- models/cancel_threshold.json
+
+### Limitations
+
+The class-weighted classifier scores are not guaranteed
+to be calibrated probabilities. The improvement in held-out
+business cost is modest compared with training OOF results.
+
+The dataset is synthetic, and feature importance does not
+establish causal relationships or real-world accuracy.
