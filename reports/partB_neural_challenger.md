@@ -51,7 +51,36 @@ Best epoch: 6; best validation AP: 0.27872962; epochs run: 14; stop reason: earl
 Checkpoint `models/cancel_mlp.pt` saved as state_dict only; size 25845 bytes; SHA-256 `b5ef4ac7ce7f29d5dd531881b2c1142156c1edd2d10f42e27a20e6f5537c2bef`. Fresh model reload matched all 1914 validation logits: max absolute difference 0.000e+00, tolerance 1e-6, assertion PASSED.
 Training data SHA-256: `00e17bb4d25310fac693d2bebc54a64cba72cacb88742595b17b18d3ea43919d`. Frozen Stage 2 pipeline SHA-256: `c9e2eac9b85205f44e1f9d4d05d3029f2034b4db6a14e62644e601e3cbb785f0`.
 
-## 21. Training-only threshold selection (test comparison pending)
+## 21. Training-only threshold selection
 
-Sweep 91 thresholds 0.05–0.95 on best-checkpoint validation scores only, using cost (120 FN + 15 FP) × 1000/N. Equal minima choose the lowest threshold. Locked threshold: 0.69; validation cost per 1000: INR 5235.109718; default 0.50 cost: INR 5783.699060. This validation set also selected the epoch, so the cost is a development estimate. Test evaluation is still pending.
+Sweep 91 thresholds 0.05–0.95 on best-checkpoint validation scores only, using cost (120 FN + 15 FP) × 1000/N. Equal minima choose the lowest threshold. Locked threshold: 0.69; validation cost per 1000: INR 5235.109718; default 0.50 cost: INR 5783.699060. This validation set also selected the epoch, so the cost is a development estimate. The reporting-only test comparison follows below.
 Selection metadata: `experiments/neural_selection.json`; full sweep: `experiments/neural_threshold_sweep.csv`. Never load untrusted model files.
+
+## 21. Final held-out comparison and recommendation
+
+Both models evaluated on the same 2392 independent test orders (157 cancellations). No overlapping train/test order IDs. The saved XGBoost OOF threshold and the saved MLP validation threshold were verified before reading the test file; no weights, epochs or thresholds were changed.
+
+Fresh checkpoint load reproduced validation AP 0.27872962 and the minimum-cost validation threshold. Artifact hashes matched. The MLP reuses exactly the Stage 2 fitted transformations, so its small checkpoint is not a standalone raw-order pipeline.
+
+| Metric | Weighted XGBoost | Neural MLP |
+| --- | --- | --- |
+| Threshold | 0.610000 | 0.690000 |
+| Test PR-AUC (AP) | 0.334710 | 0.264465 |
+| Test ROC-AUC | 0.797350 | 0.789259 |
+| Precision | 0.220472 | 0.245552 |
+| Recall | 0.535032 | 0.439490 |
+| F1 | 0.312268 | 0.315068 |
+| TN | 1938 | 2023 |
+| FP | 297 | 212 |
+| FN | 73 | 88 |
+| TP | 84 | 69 |
+| Total cost (INR) | 13215 | 13740 |
+| Cost per 1000 orders (INR) | 5524.665552 | 5744.147157 |
+
+No-skill test AP: 0.065635. MLP minus XGBoost test cost per 1000: INR +219.481605. Cost = (120 FN + 15 FP) × 1000/N.
+
+### Deployment recommendation (maximum 150 words)
+
+Recommend Weighted XGBoost for serving. On the same synthetic test set, XGBoost versus MLP achieves AP 0.3347 versus 0.2645, precision 0.2205 versus 0.2456, recall 0.5350 versus 0.4395, and INR 5524.67 versus 5744.15 per 1,000 orders. The challenger must lower operating cost without reducing AP to justify replacing the existing model under this reporting rule. XGBoost already has verified SHAP explanations; the MLP is less directly interpretable. Both weighted scores may be uncalibrated. This comparison informs a recommendation, not hyperparameter tuning; confirm it on fresh real-world data before a change. Part E retains the required Stage 2 pipeline and its saved threshold.
+
+Reproduce from repository root with PYTHONPATH set to the root: `python scripts/partB_neural.py` then `python scripts/partB_neural_finalize.py`. The second command alone reuses the existing checkpoint and metadata.

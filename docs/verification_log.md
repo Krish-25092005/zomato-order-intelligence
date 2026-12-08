@@ -158,3 +158,81 @@ Fresh-clone reproduction remains pending.
 c9e2eac9b85205f44e1f9d4d05d3029f2034b4db6a14e62644e601e3cbb785f0
 
 Fresh-clone reproduction remains pending.
+
+## 8 December 2026 — Part B Stage 3
+
+### Environment verification
+
+- PyTorch: 2.10.0+cpu
+- Training device: CPU
+- Tensor operation test: PASSED
+- Dependency compatibility: PASSED
+
+### Neural architecture verification
+
+- Input features: 38
+- Hidden layers: 64 and 32
+- Manual parameter count: 4801
+- PyTorch parameter count: 4801
+- Parameter count assertion: PASSED
+- He initialization: Implemented
+- BatchNorm before ReLU: Implemented
+
+### Training verification
+
+- Training rows: 9568
+- Neural fitting rows: 7654
+- Neural validation rows: 1914
+- Fitting positive samples: 501
+- Validation positive samples: 125
+- Positive class weight: 14.27744511
+- Batch size: 256
+- Initial learning rate: 0.001
+- Best epoch: 6
+- Best validation PR-AUC: 0.27872962
+- Early stopping epoch: 14
+- Early stopping patience: 8
+- Test isolation during training: PASSED
+
+### Threshold optimization
+
+- Threshold configurations: 91
+- Selected neural threshold: 0.69
+- Default validation cost per 1000: 5783.699060
+- Optimized validation cost per 1000: 5235.109718
+- Threshold selection source: Training validation data
+
+### Checkpoint verification
+
+- Model: models/cancel_mlp.pt
+- Checkpoint size: 25845 bytes
+- Maximum reloaded logit difference: 0
+- Reload assertion: PASSED
+- Commit: 9f39806
+
+### Checkpoint SHA-256
+
+b5ef4ac7ce7f29d5dd531881b2c1142156c1edd2d10f42e27a20e6f5537c2bef
+
+### Final held-out comparison
+
+- Test orders: 2392
+- XGBoost test PR-AUC: 0.334710
+- Neural test PR-AUC: Approximately 0.2645
+- Neural precision: 0.245552
+- Neural recall: 0.439490
+- Neural F1-score: 0.315068
+- Neural true negatives: 2023
+- Neural false positives: 212
+- Neural false negatives: 88
+- Neural true positives: 69
+- XGBoost cost per 1000: INR 5524.665552
+- Neural cost per 1000: INR 5744.147157
+- Final comparison execution: PASSED
+- Recommended serving model: Weighted XGBoost
+
+No retraining or threshold tuning was performed
+during final test evaluation.
+
+Part B implementation completed.
+Fresh-clone reproduction remains pending.

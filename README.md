@@ -10,14 +10,24 @@ Part A — Data foundation and statistical audit: Complete.
 
 Part B, Stage 1 — Delivery-time (ETA) regression: Complete.
 The selected ElasticNet model achieved a 66.64% reduction
-in held-out test RMSE, exceeding the required 30%.
+in held-out test RMSE.
 
 Part B, Stage 2 — Cancellation risk classifier: Complete.
-Weighted XGBoost was selected using stratified five-fold
-cross-validation and achieved a test PR-AUC of 0.334710.
-The business-cost-optimized threshold is 0.61.
+Weighted XGBoost achieved a test PR-AUC of 0.334710
+with an optimized threshold of 0.61.
 
-Part B Stage 3 and Parts C–E will be implemented incrementally.
+Part B, Stage 3 — Neural network challenger: Complete.
+The PyTorch MLP was trained using weighted binary
+cross-entropy, Adam, cosine learning-rate scheduling
+and early stopping.
+
+Weighted XGBoost remains the recommended cancellation
+classifier based on predictive performance,
+interpretability and operating cost.
+
+Part B — Predictive modelling: Complete.
+
+Parts C–E will be implemented incrementally.
 
 ## Environment and reproduction
 
@@ -334,3 +344,96 @@ business cost is modest compared with training OOF results.
 
 The dataset is synthetic, and feature importance does not
 establish causal relationships or real-world accuracy.
+
+## Part B — Stage 3: Neural Network Challenger
+
+Completed on 8 December 2026.
+
+### Architecture
+
+- Framework: PyTorch
+- Input features: 38
+- Hidden layers: 64 and 32 neurons
+- Batch normalization before ReLU
+- Output: Single logit
+- Initialization: He initialization
+- Trainable parameters: 4801
+- Loss: Weighted BCEWithLogitsLoss
+- Optimizer: Adam
+- Batch size: 256
+- Scheduler: CosineAnnealingLR
+- Maximum epochs: 60
+- Early stopping patience: 8
+
+### Training results
+
+| Metric | Result |
+| --- | ---: |
+| Neural training rows | 7654 |
+| Validation rows | 1914 |
+| Positive class weight | 14.27744511 |
+| Manual parameter count | 4801 |
+| PyTorch parameter count | 4801 |
+| Best epoch | 6 |
+| Early stopping epoch | 14 |
+| Best validation PR-AUC | 0.27872962 |
+| Optimized neural threshold | 0.69 |
+| Checkpoint size | 25845 bytes |
+| Reloaded logit difference | 0 |
+
+### Final model comparison
+
+| Metric | Weighted XGBoost | Neural MLP |
+| --- | ---: | ---: |
+| Test PR-AUC | 0.334710 | Approx. 0.2645 |
+| Precision | 0.220472 | 0.245552 |
+| Recall | 0.535032 | 0.439490 |
+| F1-score | 0.312268 | 0.315068 |
+| Threshold | 0.61 | 0.69 |
+| False positives | 297 | 212 |
+| False negatives | 73 | 88 |
+| Cost per 1000 orders (INR) | 5524.665552 | 5744.147157 |
+| Model size (bytes) | 35950 | 25845 |
+
+### Deployment recommendation
+
+Weighted XGBoost is recommended for serving because
+it achieves higher average precision, higher recall
+and lower operating cost. It also has existing SHAP
+explanations for individual predictions.
+
+The neural challenger remains a reproducible benchmark.
+Both models were evaluated on the same held-out test
+orders without tuning their thresholds using test data.
+
+### Reproduce the neural challenger
+
+Run from the repository root:
+
+```powershell
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = "."
+python scripts/partB_neural.py
+python scripts/partB_neural_finalize.py
+```
+
+### Generated artifacts
+
+- scripts/partB_neural.py
+- scripts/partB_neural_finalize.py
+- experiments/neural_selection.json
+- experiments/neural_threshold_sweep.csv
+- reports/partB_neural_challenger.md
+- models/cancel_mlp.pt
+
+### Limitations
+
+The neural network reuses the fitted Stage 2
+preprocessing as required by the specification.
+This preprocessing was fitted on the full Part A
+training set, including neural validation inputs.
+
+The independent test set was not used for training,
+checkpoint selection or threshold optimization.
+
+All performance results are based on synthetic data.
