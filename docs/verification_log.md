@@ -236,3 +236,120 @@ during final test evaluation.
 
 Part B implementation completed.
 Fresh-clone reproduction remains pending.
+
+## 9 December 2026 — Part C
+
+### Customer segmentation
+
+- Total customers: 1800
+- Standardized behavioral features: 4
+- K values evaluated: 2, 3, 4, 5, 6, 7
+- K-Means n_init: 10
+- Random seed: 42
+- Elbow K: 3
+- Maximum Dunn index K: 3
+- Selected K: 3
+- Selected WCSS: 900.642647
+- Selected Dunn index: 0.334182
+- Premium late-night diners: 338
+- Occasional budget diners: 842
+- Frequent promotion seekers: 620
+- Customer assignment verification: PASSED
+
+### PCA verification
+
+- PC1 explained variance: 0.53410529
+- PC2 explained variance: 0.40457350
+- PC3 explained variance: 0.03369914
+- PC4 explained variance: 0.02762207
+- Two-component cumulative variance: 93.867879%
+- Components required for 95% variance: 3
+
+### Anomaly detection
+
+- Cleaned orders: 11960
+- Ground-truth anomalies: 120
+- Retained ground-truth anomalies: 120
+
+Z-score:
+- Flagged: 120
+- True positives: 120
+- False positives: 0
+- False negatives: 0
+- Precision: 1.000000
+- Recall: 1.000000
+- F1: 1.000000
+
+IQR:
+- Flagged: 156
+- True positives: 120
+- False positives: 36
+- False negatives: 0
+- Precision: 0.769231
+- Recall: 1.000000
+- F1: 0.869565
+
+Isolation Forest:
+- Contamination: 0.01
+- Flagged: 120
+- True positives: 119
+- False positives: 1
+- False negatives: 1
+- Precision: 0.991667
+- Recall: 0.991667
+- F1: 0.991667
+
+### Contamination sensitivity
+
+- Contamination 0.005 F1: 0.666667
+- Contamination 0.01 F1: 0.991667
+- Contamination 0.02 F1: 0.666667
+- Tasks C1-C4 assertions: PASSED
+- Commit: d3f8da8
+
+### Restaurant recommender
+
+- Total ratings: 19694
+- Observed users: 2996
+- Restaurants: 80
+- Sparsity: 0.917832109
+- Training ratings: 15755
+- Test ratings: 3939
+- Random seed: 42
+- Training global mean: 2.938432244
+- Baseline RMSE: 1.175104762
+- Collaborative filtering RMSE: 1.005450194
+- RMSE reduction: 14.437399%
+- Similarity-based predictions: 3356
+- User-mean fallback: 573
+- Global-mean fallback: 10
+
+### Personalized recommendation verification
+
+User 1:
+- Restaurant 71: 2.469076
+- Restaurant 58: 2.343936
+- Restaurant 56: 2.288605
+- Restaurant 46: 2.282392
+- Restaurant 6: 2.278685
+
+User 2:
+- Restaurant 42: 4.781524
+- Restaurant 68: 4.723649
+- Restaurant 10: 4.698831
+- Restaurant 8: 4.680101
+- Restaurant 59: 4.644614
+
+User 3:
+- Restaurant 1: 4.000000
+- Restaurant 11: 4.000000
+- Restaurant 12: 4.000000
+- Restaurant 13: 4.000000
+- Restaurant 14: 4.000000
+
+- Expected recommendation IDs: MATCHED
+- Task C5 assertions: PASSED
+- Recommender execution: PASSED
+
+Part C implementation completed.
+Fresh-clone reproduction remains pending.

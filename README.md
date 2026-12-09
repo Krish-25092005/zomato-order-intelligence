@@ -9,25 +9,26 @@ No real Zomato data, policies or systems are used.
 Part A — Data foundation and statistical audit: Complete.
 
 Part B, Stage 1 — Delivery-time (ETA) regression: Complete.
-The selected ElasticNet model achieved a 66.64% reduction
-in held-out test RMSE.
+ElasticNet achieved a 66.64% reduction in held-out test RMSE.
 
 Part B, Stage 2 — Cancellation risk classifier: Complete.
 Weighted XGBoost achieved a test PR-AUC of 0.334710
 with an optimized threshold of 0.61.
 
 Part B, Stage 3 — Neural network challenger: Complete.
-The PyTorch MLP was trained using weighted binary
-cross-entropy, Adam, cosine learning-rate scheduling
-and early stopping.
-
-Weighted XGBoost remains the recommended cancellation
-classifier based on predictive performance,
-interpretability and operating cost.
+Weighted XGBoost remains the recommended serving model
+based on predictive performance, interpretability
+and operating cost.
 
 Part B — Predictive modelling: Complete.
 
-Parts C–E will be implemented incrementally.
+Part C — Customer intelligence: Complete.
+Three customer segments were identified, abnormal
+baskets were evaluated using three detection methods,
+and item-based collaborative filtering achieved a
+14.44% reduction in held-out rating RMSE.
+
+Parts D and E will be implemented incrementally.
 
 ## Environment and reproduction
 
@@ -437,3 +438,139 @@ The independent test set was not used for training,
 checkpoint selection or threshold optimization.
 
 All performance results are based on synthetic data.
+
+
+## Part C — Customer Intelligence
+
+Completed on 9 December 2026.
+
+### Customer segmentation
+
+K-Means clustering was performed on four standardized
+customer behavior features using K values from 2 to 7,
+n_init=10 and random seed 42.
+
+| Metric | Result |
+| --- | ---: |
+| Total customers | 1800 |
+| Optimal K | 3 |
+| Optimal WCSS | 900.642647 |
+| Maximum Dunn index | 0.334182 |
+| Variance retained by two PCs | 93.867879% |
+| PCA components for 95% variance | 3 |
+
+Both the elbow method and the Dunn index support
+the selection of three clusters.
+
+### Customer profiles
+
+| Segment | Customers | Business action |
+| --- | ---: | --- |
+| Occasional budget diners | 842 | Affordable meal bundles |
+| Frequent promotion seekers | 620 | Targeted discounts and loyalty offers |
+| Premium late-night diners | 338 | Premium late-night restaurant collections |
+
+### Abnormal basket detection
+
+All 11960 cleaned orders were analyzed.
+All 120 injected ground-truth anomalies were retained.
+
+| Method | Flagged | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Z-score | 120 | 1.000000 | 1.000000 | 1.000000 |
+| IQR | 156 | 0.769231 | 1.000000 | 0.869565 |
+| Isolation Forest | 120 | 0.991667 | 0.991667 | 0.991667 |
+
+Z-score achieved the best performance on the synthetic
+dataset because the injected anomalies had exceptionally
+large basket values.
+
+Isolation Forest remains useful for more complex
+multivariate anomalies.
+
+### Isolation Forest sensitivity
+
+| Contamination | Flagged | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| 0.005 | 60 | 1.000000 | 0.500000 | 0.666667 |
+| 0.01 | 120 | 0.991667 | 0.991667 | 0.991667 |
+| 0.02 | 240 | 0.500000 | 1.000000 | 0.666667 |
+
+Contamination of 0.01 achieved the highest F1-score
+among the tested Isolation Forest configurations.
+
+### Restaurant recommendation system
+
+An item-based collaborative filtering recommender
+was implemented from scratch using NumPy and pandas.
+
+The algorithm uses:
+
+- User-mean-centered ratings
+- Cosine similarity between restaurants
+- Up to ten positively similar rated neighbors
+- Similarity-weighted rating predictions
+- User-mean and global-mean fallback mechanisms
+- Deterministic restaurant-ID tie-breaking
+
+### Recommender evaluation
+
+| Metric | Result |
+| --- | ---: |
+| Total ratings | 19694 |
+| Observed users | 2996 |
+| Restaurants | 80 |
+| Rating matrix sparsity | 91.783211% |
+| Training ratings | 15755 |
+| Test ratings | 3939 |
+| Training global mean | 2.938432244 |
+| Global-mean baseline RMSE | 1.175104762 |
+| Item-based CF RMSE | 1.005450194 |
+| RMSE reduction | 14.437399% |
+| Similarity-based predictions | 3356 |
+| User-mean fallback predictions | 573 |
+| Global-mean fallback predictions | 10 |
+
+### Personalized recommendations
+
+The recommender was refitted on the complete ratings
+dataset only after held-out RMSE evaluation.
+
+| Rank | User 1 | User 2 | User 3 |
+| --- | ---: | ---: | ---: |
+| 1 | 71 | 42 | 1 |
+| 2 | 58 | 68 | 11 |
+| 3 | 56 | 10 | 12 |
+| 4 | 46 | 8 | 13 |
+| 5 | 6 | 59 | 14 |
+
+All recommendations exclude restaurants previously
+rated by the corresponding user.
+
+### Reproduce Part C
+
+Run from the repository root:
+
+```powershell
+$env:PYTHONPATH = "."
+python scripts/partC_segments_anomalies.py
+python scripts/partC_recommender.py
+```
+
+### Generated artifacts
+
+- scripts/partC_segments_anomalies.py
+- scripts/partC_recommender.py
+- reports/partC_customer_intelligence.md
+
+### Limitations
+
+The customer clusters, anomalies and ratings are
+based on synthetic data. The observed performance
+does not establish real-world production accuracy.
+
+The rating panel uses independent user IDs and should
+not be directly joined to customers.csv.
+
+The recommender uses fallback predictions for sparse
+rating histories and unseen users.

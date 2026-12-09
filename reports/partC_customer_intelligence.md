@@ -78,4 +78,69 @@ Order value skewness: 10.456630. Population SD all orders: 2721.371324; SD exclu
 
 Recommend Z-score abs(z) > 3 for review of abnormal baskets on this synthetic benchmark: precision 1.000, recall 1.000, F1 1.000. Order value is right-skewed (skewness 10.46); extreme values inflate the standard deviation from 432.48 without injected anomalies to 2721.37 overall. This masks 34 potential z-score flags relative to the truth-excluded reference, and the actual z-score misses 0 retained injected anomalies. That reference is an explanatory oracle, not usable in production. The labels benchmark these detectors retrospectively; validate on fresh real orders before deployment.
 
-Task 5 (restaurant recommender) will be appended by the separate recommender script.
+## 5. Item-based restaurant recommender
+
+The rating panel is separate from the order/customer dataset. A rating user ID is not a customer ID.
+
+| Statistic | Value |
+| --- | --- |
+| Ratings | 19694 |
+| Observed users | 2996 |
+| Restaurants | 80 |
+| Sparsity | 0.917832109 |
+| Training ratings | 15755 |
+| Test ratings | 3939 |
+| Random seed | 42 |
+
+Sparsity is 1 - observed ratings / (observed users x restaurants). The generator defines 3,000 possible users; the matrix uses the users with at least one observed rating.
+
+### 5.1 Algorithm
+
+Split rating rows 80/20 with seed 42. Fit each user mean and the global mean on training ratings only. Centre observed ratings by subtracting their user mean; fill missing centred entries with zero for cosine computation only.
+
+For item vectors a and b, cosine = dot(a,b) / (norm(a)*norm(b)); zero-norm similarity is zero. The diagonal is excluded. For each target item, restrict candidates to restaurants already rated by the user and strictly positive similarity, then take up to 10 in descending similarity order, breaking exact ties by smaller restaurant ID.
+
+Prediction = user mean + sum(similarity * centred rating) / sum(abs(similarity)). With no eligible neighbor, return the user mean; for an unseen user, return the fitting global mean. Predictions are not clipped or rounded for RMSE. No test ratings enter fitted means or similarities.
+
+### 5.2 Held-out rating evaluation
+
+Global mean of fitting ratings: 2.938432244.
+
+| Model | Test RMSE |
+| --- | --- |
+| Training global-mean baseline | 1.175104762 |
+| Item-based collaborative filtering | 1.005450194 |
+
+RMSE reduction: 14.437399%.
+
+| Prediction path | Test rating count |
+| --- | --- |
+| neighbors | 3356 |
+| user mean | 573 |
+| global mean | 10 |
+
+The sparse rating matrix limits available neighbors. Fallbacks avoid undefined predictions, but cannot personalize recommendations for a new user. The synthetic ratings do not establish real-world relevance.
+
+### 5.3 Top-five restaurant recommendations
+
+After evaluation, refit on all ratings for these examples only. Exclude every restaurant the user has already rated in the full panel. Sort descending by predictions rounded to six decimals, then ascending restaurant ID.
+
+| User ID | Rank | Restaurant ID | Predicted rating |
+| --- | --- | --- | --- |
+| 1 | 1 | 71 | 2.469076 |
+| 1 | 2 | 58 | 2.343936 |
+| 1 | 3 | 56 | 2.288605 |
+| 1 | 4 | 46 | 2.282392 |
+| 1 | 5 | 6 | 2.278685 |
+| 2 | 1 | 42 | 4.781524 |
+| 2 | 2 | 68 | 4.723649 |
+| 2 | 3 | 10 | 4.698831 |
+| 2 | 4 | 8 | 4.680101 |
+| 2 | 5 | 59 | 4.644614 |
+| 3 | 1 | 1 | 4.000000 |
+| 3 | 2 | 11 | 4.000000 |
+| 3 | 3 | 12 | 4.000000 |
+| 3 | 4 | 13 | 4.000000 |
+| 3 | 5 | 14 | 4.000000 |
+
+Assertions passed: disjoint rating splits, finite predictions, fallback behavior, unique recommendations, no rated items recommended, and deterministic ranking.
