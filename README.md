@@ -16,19 +16,19 @@ Weighted XGBoost achieved a test PR-AUC of 0.334710
 with an optimized threshold of 0.61.
 
 Part B, Stage 3 — Neural network challenger: Complete.
-Weighted XGBoost remains the recommended serving model
-based on predictive performance, interpretability
-and operating cost.
+Weighted XGBoost remains the recommended serving model.
 
 Part B — Predictive modelling: Complete.
 
 Part C — Customer intelligence: Complete.
-Three customer segments were identified, abnormal
-baskets were evaluated using three detection methods,
-and item-based collaborative filtering achieved a
-14.44% reduction in held-out rating RMSE.
+Three customer segments were identified and collaborative
+filtering reduced held-out rating RMSE by 14.44%.
 
-Parts D and E will be implemented incrementally.
+Part D — AI support assistant: Implemented.
+The system includes local LLM inference, ticket triage,
+ChromaDB retrieval, RAG, guardrails and answer evaluation.
+
+Part E — Serving, MLOps and responsible AI: Pending.
 
 ## Environment and reproduction
 

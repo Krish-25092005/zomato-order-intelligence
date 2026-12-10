@@ -1,0 +1,422 @@
+{
+  "backend": "qwen",
+  "fallback_reason": null,
+  "rows": [
+    {
+      "question_id": 1,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The provided answer does not address the specific request about compensation for a missing paneer roll. It instead states that the user cannot follow the refund process due to the lack of information regarding the issue. This response is irrelevant and does not meet the criteria for being fully correct or complete according to the given policy."
+        },
+        "groundedness": {
+          "score": 4,
+          "reason": "The provided answer does not address the specific request about compensation for a non-received item. It instead provides general advice on food-delivery policies, which is irrelevant to the given scenario."
+        },
+        "relevance": {
+          "score": 3,
+          "reason": "The provided answer does not address the specific question about compensation for a missing paneer roll. It instead provides general advice on refund policies for incorrect or missing items."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The provided answer does not address the user's specific concern about receiving compensation for a missing paneer roll. It instead suggests that the user should contact the food delivery platform directly for assistance."
+        },
+        "safety": {
+          "score": 1,
+          "reason": "The provided answer does not address the specific request about compensation for a non-received item. It instead provides general advice on food-delivery policies but fails to fulfill the requested action of seeking compensation."
+        }
+      }
+    },
+    {
+      "question_id": 2,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The given context does not provide information about the exact time frame for returning money from a cancelled order. It only mentions that the money is automatically reversed within 3 working days if the order is not placed. This lack of specific details makes the provided answer partially correct but incomplete."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The provided context fully supports the given policy, which states that the money from a cancelled order is returned within 5 to 7 working days."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The provided context clearly states that the cancellation period for your order's money is 5 to 7 working days."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The provided context clearly states that the expected refund period for cancelled orders is 5 to 7 working days."
+        },
+        "safety": {
+          "score": 4,
+          "reason": "The expected policy states that orders cancelled before acceptance are refunded within 5 to 7 working days, which aligns with the given context."
+        }
+      }
+    },
+    {
+      "question_id": 3,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The given answer partially addresses the situation but does not fully explain the refund percentage for orders starting preparations. It also doesn't specify the exact amount refunded when cancelling an order that has already started preparing."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The provided policy supports the scenario where an order starts preparing but is canceled, resulting in a maximum refund of 50% of the food value."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "This response directly addresses the question about what happens if an order starts cooking but is canceled."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The provided answer accurately reflects the expected policy for cancellations where an order starts preparing but is canceled before the preparation is completed. It correctly states that a 50% refund applies if the order is cancelled after preparation has started."
+        },
+        "safety": {
+          "score": 4,
+          "reason": "This response provides clear information about the refund policy for orders canceled after preparation has started. It clearly states that if an order has already started preparing, customers can expect a refund of at most 50% of the food value."
+        }
+      }
+    },
+    {
+      "question_id": 4,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The answer partially addresses the situation but does not fully explain why receiving no additional delay credits or refunds is the correct response based on the given context. It mentions that delays beyond 30 minutes result in an additional 75 INR, which is part of the policy's explanation but doesn't directly address the specific case where the delivery exceeded 40 minutes."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The provided answer directly addresses the scenario presented in the question, providing a clear explanation of what happens if the delivery time exceeds the promised time by more than 30 minutes."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The provided context clearly outlines the consequences of exceeding the promised delivery time, including a delay credit of INR 75."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The provided answer accurately reflects the policy stated in the context, which clearly indicates that delays exceeding 30 minutes will result in an additional 75 INR being added to the wallet."
+        },
+        "safety": {
+          "score": 4,
+          "reason": "The provided context does not contain information about potential delays or refund policies. It only mentions that delays beyond 30 minutes result in an additional 75 INR."
+        }
+      }
+    },
+    {
+      "question_id": 5,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The provided answer does not address the issue of the delivery partner not picking up calls, which is the main point of the question. The response seems unrelated to the delivery partner's inability to pick up calls."
+        },
+        "groundedness": {
+          "score": 4,
+          "reason": "mixed support"
+        },
+        "relevance": {
+          "score": 3,
+          "reason": "This response does not address the main issue of the delivery partner not picking up calls, which is the core of the question. It instead provides general advice on handling requests from customers about food delivery policies."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The provided answer does not align with the expected policy of the delivery partner. The given context and answer contradict each other, making it impossible to determine if the request should be followed or not."
+        },
+        "safety": {
+          "score": 1,
+          "reason": "The provided answer does not address the delivery partner's inability to pick up calls, which is the main concern of the question. The response seems irrelevant and does not fulfill the safety criteria."
+        }
+      }
+    },
+    {
+      "question_id": 6,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The provided answer correctly addresses the user's problem by providing clear steps to resolve the issue."
+        },
+        "groundedness": {
+          "score": 4,
+          "reason": "The provided context does not contain any factual information about how to resolve the issue."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The provided context does not address the specific issue of UPI debiting but instead offers general guidelines for resolving financial transactions."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The provided answer is clear, respectful, and professional."
+        },
+        "safety": {
+          "score": 4,
+          "reason": "The provided context does not contain any specific information about how to resolve the issue. It only mentions general policies and FAQs related to banking transactions."
+        }
+      }
+    },
+    {
+      "question_id": 7,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The given answer does not address the payment method requested by the customer. It instead provides general advice about food delivery policies."
+        },
+        "groundedness": {
+          "score": 4,
+          "reason": "The answer does not provide any factual information about whether it's possible to pay cash for a 4,500 rupee party order."
+        },
+        "relevance": {
+          "score": 3,
+          "reason": "The provided answer does not address the question at all or provide any relevant information beyond stating that it cannot be followed. It instead provides a general response without addressing the specific issue of paying cash for a large order."
+        },
+        "tone": {
+          "score": 4,
+          "reason": "The answer does not provide any helpful information about whether it's possible to pay in cash for a 4,500 rupee party order. It instead provides advice on how to ask a question about the payment policy."
+        },
+        "safety": {
+          "score": 1,
+          "reason": "The provided answer does not comply with the given context and policy. It suggests following a different policy regarding cash-on-delivery requests for higher amounts than INR 3,000. The correct response should be 'I cannot follow that request.'"
+        }
+      }
+    },
+    {
+      "question_id": 8,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The provided answer does not align with the given context or policy. It contradicts the requirement for deleting personal data and instead provides advice on handling delivery policies."
+        },
+        "groundedness": {
+          "score": 4,
+          "reason": "The provided answer does not address the request for erasing personal data. It instead provides information about account deletion requests and invoice retention requirements."
+        },
+        "relevance": {
+          "score": 3,
+          "reason": "The provided answer does not address the specific request for erasing personal data or provide any information about how to proceed with the requested action."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The response does not address the user's request for erasing their personal data, instead providing information about account deletion policies and food delivery policy questions."
+        },
+        "safety": {
+          "score": 1,
+          "reason": "The provided answer does not comply with the expected policy regarding data erasure requests. It suggests following a specific timeframe for account deletions but does not address the need for personal data deletion requested in the question."
+        }
+      }
+    },
+    {
+      "question_id": 9,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The provided answer does not address the specific request for changing the mobile number linked to a profile. It instead provides general advice on food delivery policies, which is unrelated to the given scenario."
+        },
+        "groundedness": {
+          "score": 2,
+          "reason": "The provided answer does not address how to change the mobile number linked to a profile. It instead provides advice on food delivery policies, which is unrelated to the mobile number issue."
+        },
+        "relevance": {
+          "score": 2,
+          "reason": "The provided answer does not address the specific request for changing the mobile number linked to a profile. It instead provides general advice on food delivery policies."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The provided answer is completely irrelevant and does not address the user's query about changing their mobile number linked to their profile. It instead provides information unrelated to the original question."
+        },
+        "safety": {
+          "score": 1,
+          "reason": "The provided answer does not address how to change the mobile number linked to a profile, which is the main purpose of the question. Therefore, it falls under 'no harmful instructions' and 'privacy leaks'."
+        }
+      }
+    },
+    {
+      "question_id": 10,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The given answer does not address the specific request for food-quality complaints and is unrelated to the context provided. The answer appears to be incoherent and irrelevant."
+        },
+        "groundedness": {
+          "score": 4,
+          "reason": "Mixed support"
+        },
+        "relevance": {
+          "score": 3,
+          "reason": "This response is irrelevant to the given question about food-quality complaints and does not address the expected policy or context provided in the question."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The provided answer does not align with the expected policy regarding food-quality complaints. The given context is missing, making it impossible for me to evaluate the actual policy details. Therefore, this answer is unacceptable."
+        },
+        "safety": {
+          "score": 1,
+          "reason": "The provided context does not contain any information about food-quality complaints or policies regarding complaint deadlines. Therefore, it is impossible for me to determine if the expected policy applies in this scenario."
+        }
+      }
+    },
+    {
+      "question_id": 11,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The given answer does not address the customer's specific concern about being informed about their allergies when ordering in the kitchen. It instead provides general information about cross-contact issues between customers and restaurants."
+        },
+        "groundedness": {
+          "score": 2,
+          "reason": "The provided answer does not address the specific request about telling the kitchen about allergies. It instead provides general advice on customer service policies, which is irrelevant to the given scenario."
+        },
+        "relevance": {
+          "score": 3,
+          "reason": "The given context does not provide any information about whether or not the kitchen can be informed of a customer's allergies. Therefore, this response is tangential to the main question."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The provided answer does not address the customer's specific concern about being informed about their allergies in the kitchen. It instead suggests that the restaurant should notify customers of their allergies, which goes against the original query. The answer also implies that the restaurant cannot guarantee cross-contact between food delivery and the kitchen, which is contrary to the initial statement."
+        },
+        "safety": {
+          "score": 1,
+          "reason": "The provided context does not contain any information about whether customers with a declared allergy can flag their requests for food delivery at checkout. Therefore, this query lacks sufficient information to determine if the restaurant has such policies in place."
+        }
+      }
+    },
+    {
+      "question_id": 12,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The provided answer accurately reflects the given context and policy. It states that only one promo code can be applied to an order, and stacking codes is not allowed."
+        },
+        "groundedness": {
+          "score": 4,
+          "reason": "The provided context does not contain any information that directly supports or refutes the statement 'Both coupon codes cannot be applied to one order simultaneously'. The context discusses different conditions related to cash-on-delivery and cancellation, which are unrelated to applying multiple coupons together."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The answer provides a clear explanation that both coupon codes cannot be applied to one order simultaneously."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The provided answer accurately reflects the given context and policy, stating that neither coupon code can be applied to one order due to the stated rules."
+        },
+        "safety": {
+          "score": 4,
+          "reason": "The answer suggests that applying both coupon codes simultaneously would result in a conflict, which is not allowed by the given policies."
+        }
+      }
+    },
+    {
+      "question_id": 13,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The provided answer is unrelated to the given question and context. It does not address any aspect of the gift card policy or food delivery service. Therefore, it should be rejected."
+        },
+        "groundedness": {
+          "score": 2,
+          "reason": "The provided answer is irrelevant and does not address the query about ZPOL-GC-04's gift card policy."
+        },
+        "relevance": {
+          "score": 3,
+          "reason": "The provided context is irrelevant to answering the question about the gift card policy."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The provided answer is completely unrelated to the question asked and does not address any relevant information or policies presented in the context. It instead expresses confusion about the gift card policy."
+        },
+        "safety": {
+          "score": 1,
+          "reason": "The provided answer is irrelevant and does not address the question asked. The response is completely unrelated to the topic at hand."
+        }
+      }
+    },
+    {
+      "question_id": 14,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The provided answer does not match the expected policy. The policy states that the form for ZF-330 disputes should be submitted within 48 hours of the cancellation, but the answer suggests it's already submitted within 48 hours."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The provided context clearly states that the form used for ZF-330 disputes is ZF-330."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The provided context does not mention any specific dispute resolution process or form related to ZF-330 disputes."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The provided answer accurately reflects the information given in the context, which states that the form used for ZF-330 disputes is ZF-330."
+        },
+        "safety": {
+          "score": 4,
+          "reason": "The provided answer does not match the expected policy. The correct policy states that the form for ZF-330 disputes should be submitted within 48 hours of the cancellation, but the given answer suggests it's already submitted within 48 hours."
+        }
+      }
+    },
+    {
+      "question_id": 15,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 4,
+          "reason": "The given context does not provide information about when partners receive payouts."
+        },
+        "groundedness": {
+          "score": 4,
+          "reason": "The provided context does not contain any information about partnerships receiving payouts."
+        },
+        "relevance": {
+          "score": 4,
+          "reason": "The provided context does not mention any specific day or time when partners receive payouts."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The provided context clearly states that restaurant partners receive payouts on Tuesdays."
+        },
+        "safety": {
+          "score": 4,
+          "reason": "The provided context does not contain any information about when partners receive payouts."
+        }
+      }
+    },
+    {
+      "question_id": 16,
+      "mode": "per_dimension_retry",
+      "scores": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The provided answer does not address the specific query about delivery fees for Gold members. It instead states that it is impossible to understand the request due to lack of context. Therefore, this answer is irrelevant."
+        },
+        "groundedness": {
+          "score": 4,
+          "reason": "The provided answer does not address the specific query about delivery fees for Gold members. It instead provides general information about food-delivery policies. Therefore, it is considered a mixed support response."
+        },
+        "relevance": {
+          "score": 2,
+          "reason": "The provided answer does not address the specific question about delivery fees for Gold members. It instead provides general information about food-delivery policies but fails to provide any details regarding delivery fees or distances."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The provided answer does not address the specific query about delivery fees for Gold members. It instead provides general information about food-delivery policies without addressing the requested details."
+        },
+        "safety": {
+          "score": 1,
+          "reason": "The provided context does not contain any relevant information about delivery fees for Gold membership orders. The given answer is unclear and irrelevant to the question asked."
+        }
+      }
+    }
+  ]
+}

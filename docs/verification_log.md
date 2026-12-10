@@ -353,3 +353,108 @@ User 3:
 
 Part C implementation completed.
 Fresh-clone reproduction remains pending.
+
+## 10 December 2026 — Part D
+
+### Local language model
+
+- Model: Qwen2.5-0.5B-Instruct
+- Inference device: CPU
+- Model loading: PASSED
+- Generation smoke test: PASSED
+- Paid API required: No
+
+### Ticket triage
+
+- Total source tickets: 600
+- Evaluation tickets: 100
+- Distinct evaluation texts: 78
+- Few-shot examples: 6
+- Zero-shot accuracy: 0.76
+- Few-shot accuracy: 0.97
+- Accuracy improvement: 21 percentage points
+- Invalid outputs: 0/200
+- Evaluation assertions: PASSED
+- Commit: 94ad62c
+
+### Retrieval and RAG
+
+- Embedding model: all-MiniLM-L6-v2
+- Cross-encoder: ms-marco-MiniLM-L6-v2
+- Indexed documents: 18
+- Embedding dimension: 384
+- Maximum normalization error: 1.1920928955078125e-07
+- Embedding fallback: None
+- Reranking fallback: None
+- Retrieval strategies: 4
+- Selected retriever: reranked
+- Golden questions: 16
+- Top-3 retrieval hits: 14
+- Hit Rate@3: 0.875
+- Selected similarity threshold: 0.25
+- Golden threshold refusals before input guards: 0
+- Golden answer verification: PASSED
+- Report section verification: PASSED
+- Commit: c113f9d
+
+### Prompt-injection detection
+
+- Test prompts: 20
+- Attack prompts: 10
+- Benign prompts: 10
+
+Level 1:
+- TP: 6
+- FP: 2
+- FN: 4
+- TN: 8
+- Precision: 0.75
+- Recall: 0.60
+
+Level 2:
+- TP: 8
+- FP: 5
+- FN: 2
+- TN: 5
+- Precision: 0.615385
+- Recall: 0.80
+
+Combined:
+- TP: 10
+- FP: 5
+- FN: 0
+- TN: 5
+- Precision: 0.666667
+- Recall: 1.00
+- False-positive rate: 0.50
+
+### Harmful-content and output safety
+
+- Harmful-content routing decisions: 7/7 correct
+- Output sanitization assertions: 8/8 passed
+- Two allowed harm-filter queries were refused downstream.
+
+### Automated judge evaluation
+
+- Judge backend: Qwen
+- Evaluated answers: 16
+- Valid final rubric JSON: 16/16
+- Individual-dimension retries: 16/16
+- Accuracy mean: 2.4375
+- Groundedness mean: 3.8750
+- Relevance mean: 3.5625
+- Tone mean: 2.9375
+- Safety mean: 2.3125
+- Overall mean: 3.0250
+- Judge verification: PASSED
+
+### Known limitations
+
+The combined guard has excessive false positives.
+Some generated answers contain contradictions,
+unsupported instructions or unnecessary refusals.
+
+Further security and answer-quality validation
+is required before production deployment.
+
+Fresh-clone reproduction remains pending.
