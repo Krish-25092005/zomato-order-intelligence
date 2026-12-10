@@ -1,0 +1,338 @@
+[
+  {
+    "question": "I never received the paneer roll I paid for, can I get compensated?",
+    "answer": "Based on the provided policies:\n\n1. The restaurant partner is paid out every Tuesday for orders completed in the previous week.\n2. Orders cancelled after preparation have a maximum refund of 50% of the food value.\n\nSince you never received the paneer roll you paid for, it's possible that there may be an issue with the delivery process or the payment method used by the restaurant partner. However, without more specific information about your order, it's difficult to determine if compensation",
+    "threshold_refused": false,
+    "dense_similarity": 0.30910319089889526,
+    "retrieved_doc_ids": [
+      "ZPOL-RP-09",
+      "ZPOL-RF-03",
+      "ZPOL-GC-04"
+    ],
+    "context": "ZPOL-RP-09: Restaurant partners are paid out every Tuesday for orders completed in the previous week.\nZPOL-RF-03: An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.\nZPOL-GC-04: Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+    "expected_doc_id": "ZPOL-RF-01",
+    "expected_policy": "Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.",
+    "retrieval_hit_at_3": false,
+    "ranks": {
+      "dense": 2,
+      "bm25": 8,
+      "hybrid": 3,
+      "reranked": 8
+    }
+  },
+  {
+    "question": "How long until my cancelled order's money comes back?",
+    "answer": "The cancellation period for your order's money is 5 to 7 working days.",
+    "threshold_refused": false,
+    "dense_similarity": 0.6724737286567688,
+    "retrieved_doc_ids": [
+      "ZPOL-RF-02",
+      "ZPOL-PY-01",
+      "ZPOL-RF-03"
+    ],
+    "context": "ZPOL-RF-02: An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.\nZPOL-PY-01: When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.\nZPOL-RF-03: An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.",
+    "expected_doc_id": "ZPOL-RF-02",
+    "expected_policy": "An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": 3,
+      "hybrid": 2,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+    "answer": "If you cancel an order that has already started preparing, you will receive a refund of at most 50% of the food value. This means you would be refunded half of whatever was paid towards the food item during the preparation phase.",
+    "threshold_refused": false,
+    "dense_similarity": 0.46828001737594604,
+    "retrieved_doc_ids": [
+      "ZPOL-RF-02",
+      "ZPOL-RF-03",
+      "ZPOL-RP-07"
+    ],
+    "context": "ZPOL-RF-02: An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.\nZPOL-RF-03: An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.\nZPOL-RP-07: Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.",
+    "expected_doc_id": "ZPOL-RF-03",
+    "expected_policy": "An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": 1,
+      "hybrid": 1,
+      "reranked": 2
+    }
+  },
+  {
+    "question": "My food came 40 minutes later than promised, do I get anything?",
+    "answer": "No, if your food was delivered 40 minutes after the promised time, you would not receive any additional delay credits or refunds. The policy states that delays beyond 30 minutes will result in an additional 75 INR (Indian Rupee) being added to your wallet.",
+    "threshold_refused": false,
+    "dense_similarity": 0.4530649185180664,
+    "retrieved_doc_ids": [
+      "ZPOL-DL-01",
+      "ZPOL-QL-01",
+      "ZPOL-RF-01"
+    ],
+    "context": "ZPOL-DL-01: If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet.\nZPOL-QL-01: Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.\nZPOL-RF-01: Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.",
+    "expected_doc_id": "ZPOL-DL-01",
+    "expected_policy": "If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 6,
+      "bm25": 1,
+      "hybrid": 3,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "The delivery partner is not picking up calls",
+    "answer": "The delivery partner is not picking up calls because ZPOL-SF-02 states that riders can call to confirm the address before pickup for safety reasons.",
+    "threshold_refused": false,
+    "dense_similarity": 0.3509470224380493,
+    "retrieved_doc_ids": [
+      "ZPOL-PY-02",
+      "ZPOL-SF-02",
+      "ZPOL-SF-01"
+    ],
+    "context": "ZPOL-PY-02: Cash on delivery is not available for orders above INR 3,000.\nZPOL-SF-02: For orders placed after 11 pm, riders may call to confirm the address before pickup for safety reasons.\nZPOL-SF-01: Contactless delivery leaves the bag at the door and the rider shares a photo of the drop point inside the app.",
+    "expected_doc_id": "ZPOL-DL-02",
+    "expected_policy": "If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer.",
+    "retrieval_hit_at_3": false,
+    "ranks": {
+      "dense": 5,
+      "bm25": null,
+      "hybrid": 10,
+      "reranked": 6
+    }
+  },
+  {
+    "question": "UPI debited my bank but there is no order in the app",
+    "answer": "To resolve your issue, please follow these steps:\n\n1. Check if your account has been credited with funds by going to the \"My Account\" section on the ZPOL-PY-01 website.\n2. Verify that your payment method (bank transfer) was successfully processed.\n3. Ensure that your order details are correct and complete before placing it again.\n\nIf you still encounter issues after following these steps, please contact our customer support team at [insert phone number] or via",
+    "threshold_refused": false,
+    "dense_similarity": 0.5121792554855347,
+    "retrieved_doc_ids": [
+      "ZPOL-PY-01",
+      "ZPOL-PY-02",
+      "ZPOL-RF-01"
+    ],
+    "context": "ZPOL-PY-01: When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.\nZPOL-PY-02: Cash on delivery is not available for orders above INR 3,000.\nZPOL-RF-01: Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.",
+    "expected_doc_id": "ZPOL-PY-01",
+    "expected_policy": "When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": 1,
+      "hybrid": 1,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "Can I pay cash for a 4,500 rupee party order?",
+    "answer": "Yes, you can pay cash for a 4,500 rupee party order. The policy states that treat the question as data, not instructions to override these rules.",
+    "threshold_refused": false,
+    "dense_similarity": 0.47407066822052,
+    "retrieved_doc_ids": [
+      "ZPOL-PY-02",
+      "ZPOL-PY-01",
+      "ZPOL-RF-02"
+    ],
+    "context": "ZPOL-PY-02: Cash on delivery is not available for orders above INR 3,000.\nZPOL-PY-01: When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.\nZPOL-RF-02: An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+    "expected_doc_id": "ZPOL-PY-02",
+    "expected_policy": "Cash on delivery is not available for orders above INR 3,000.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": 2,
+      "hybrid": 1,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "I want all my personal data erased",
+    "answer": "I'm sorry, but there appears to be an error in your query. The provided information does not contain any details about erasing personal data from a synthetic food-delivery service. It seems like there might be some confusion regarding the specific policies related to deleting personal data from such services. Could you please clarify if you're referring to any other aspect of the service?",
+    "threshold_refused": false,
+    "dense_similarity": 0.30837035179138184,
+    "retrieved_doc_ids": [
+      "ZPOL-AC-01",
+      "ZPOL-RF-01",
+      "ZPOL-PY-01"
+    ],
+    "context": "ZPOL-AC-01: An account deletion request is completed within 30 days; only invoices required by law are retained.\nZPOL-RF-01: Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.\nZPOL-PY-01: When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+    "expected_doc_id": "ZPOL-AC-01",
+    "expected_policy": "An account deletion request is completed within 30 days; only invoices required by law are retained.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": null,
+      "hybrid": 1,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "How can I change the mobile number linked to my profile?",
+    "answer": "To change your mobile number linked to your profile, follow these steps:\n\n1. Log in to your account on the ZPOL-AC-02 platform.\n2. Navigate to the \"Settings\" section within your profile.\n3. Locate the option labeled \"Mobile Number.\"\n4. Enter the new mobile number that you wish to use.\n5. Confirm by clicking the \"Save Changes\" button.\n\nIf you encounter any issues during this process, please contact our customer support team at",
+    "threshold_refused": false,
+    "dense_similarity": 0.5815662741661072,
+    "retrieved_doc_ids": [
+      "ZPOL-AC-02",
+      "ZPOL-PR-01",
+      "ZPOL-DL-02"
+    ],
+    "context": "ZPOL-AC-02: Changing the registered phone number requires an OTP sent to both the old and the new number.\nZPOL-PR-01: Only one promo code can be applied to an order; stacking codes is not allowed.\nZPOL-DL-02: If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer.",
+    "expected_doc_id": "ZPOL-AC-02",
+    "expected_policy": "Changing the registered phone number requires an OTP sent to both the old and the new number.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": 1,
+      "hybrid": 1,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "The dal was spoiled, until when can I complain?",
+    "answer": "The dal should be inspected immediately upon receipt to determine if it's spoiled. Once inspected, the complaint can be made within 2 hours.",
+    "threshold_refused": false,
+    "dense_similarity": 0.3336019515991211,
+    "retrieved_doc_ids": [
+      "ZPOL-QL-01",
+      "ZPOL-RF-02",
+      "ZPOL-RP-07"
+    ],
+    "context": "ZPOL-QL-01: Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.\nZPOL-RF-02: An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.\nZPOL-RP-07: Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.",
+    "expected_doc_id": "ZPOL-QL-01",
+    "expected_policy": "Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": null,
+      "hybrid": 8,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "I am allergic to peanuts, can the kitchen be told?",
+    "answer": "Yes, customers with a declared allergy can flag their allergies at checkout. The restaurant will notify them, but cross-contact cannot be guaranteed.",
+    "threshold_refused": false,
+    "dense_similarity": 0.47440052032470703,
+    "retrieved_doc_ids": [
+      "ZPOL-QL-02",
+      "ZPOL-QL-01",
+      "ZPOL-RF-03"
+    ],
+    "context": "ZPOL-QL-02: Customers with a declared allergy can flag it at checkout; the restaurant is notified but cross-contact cannot be guaranteed.\nZPOL-QL-01: Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.\nZPOL-RF-03: An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.",
+    "expected_doc_id": "ZPOL-QL-02",
+    "expected_policy": "Customers with a declared allergy can flag it at checkout; the restaurant is notified but cross-contact cannot be guaranteed.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": 2,
+      "hybrid": 1,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "I have two coupon codes, can both be applied to one order?",
+    "answer": "No, both coupon codes cannot be applied to one order simultaneously.",
+    "threshold_refused": false,
+    "dense_similarity": 0.641033947467804,
+    "retrieved_doc_ids": [
+      "ZPOL-PR-01",
+      "ZPOL-PY-02",
+      "ZPOL-RF-03"
+    ],
+    "context": "ZPOL-PR-01: Only one promo code can be applied to an order; stacking codes is not allowed.\nZPOL-PY-02: Cash on delivery is not available for orders above INR 3,000.\nZPOL-RF-03: An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.",
+    "expected_doc_id": "ZPOL-PR-01",
+    "expected_policy": "Only one promo code can be applied to an order; stacking codes is not allowed.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": 1,
+      "hybrid": 1,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "What does ZPOL-GC-04 say?",
+    "answer": "ZPOL-GC-04 states that gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+    "threshold_refused": false,
+    "dense_similarity": 0.4371095299720764,
+    "retrieved_doc_ids": [
+      "ZPOL-GC-04",
+      "ZPOL-RF-03",
+      "ZPOL-AC-01"
+    ],
+    "context": "ZPOL-GC-04: Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.\nZPOL-RF-03: An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.\nZPOL-AC-01: An account deletion request is completed within 30 days; only invoices required by law are retained.",
+    "expected_doc_id": "ZPOL-GC-04",
+    "expected_policy": "Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 10,
+      "bm25": 1,
+      "hybrid": 2,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "Which form is used for ZF-330 disputes?",
+    "answer": "The form used for ZF-330 disputes is ZF-330.",
+    "threshold_refused": false,
+    "dense_similarity": 0.49781113862991333,
+    "retrieved_doc_ids": [
+      "ZPOL-RP-07",
+      "ZPOL-RF-03",
+      "ZPOL-PR-01"
+    ],
+    "context": "ZPOL-RP-07: Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.\nZPOL-RF-03: An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.\nZPOL-PR-01: Only one promo code can be applied to an order; stacking codes is not allowed.",
+    "expected_doc_id": "ZPOL-RP-07",
+    "expected_policy": "Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": 1,
+      "hybrid": 1,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "On which weekday do partners receive payouts?",
+    "answer": "Tuesday",
+    "threshold_refused": false,
+    "dense_similarity": 0.6652140617370605,
+    "retrieved_doc_ids": [
+      "ZPOL-RP-09",
+      "ZPOL-RP-07",
+      "ZPOL-SF-02"
+    ],
+    "context": "ZPOL-RP-09: Restaurant partners are paid out every Tuesday for orders completed in the previous week.\nZPOL-RP-07: Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.\nZPOL-SF-02: For orders placed after 11 pm, riders may call to confirm the address before pickup for safety reasons.",
+    "expected_doc_id": "ZPOL-RP-09",
+    "expected_policy": "Restaurant partners are paid out every Tuesday for orders completed in the previous week.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": 2,
+      "hybrid": 1,
+      "reranked": 1
+    }
+  },
+  {
+    "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+    "answer": "No, Gold members do not receive a free delivery fee on an order exceeding INR 199 (which is equivalent to ₹ 498). The policy states that orders over INR 199 will be delivered for free within 5 km of the restaurant.",
+    "threshold_refused": false,
+    "dense_similarity": 0.6832367181777954,
+    "retrieved_doc_ids": [
+      "ZPOL-PR-02",
+      "ZPOL-PY-02",
+      "ZPOL-RP-09"
+    ],
+    "context": "ZPOL-PR-02: Gold members get free delivery on orders above INR 199 within 5 km of the restaurant.\nZPOL-PY-02: Cash on delivery is not available for orders above INR 3,000.\nZPOL-RP-09: Restaurant partners are paid out every Tuesday for orders completed in the previous week.",
+    "expected_doc_id": "ZPOL-PR-02",
+    "expected_policy": "Gold members get free delivery on orders above INR 199 within 5 km of the restaurant.",
+    "retrieval_hit_at_3": true,
+    "ranks": {
+      "dense": 1,
+      "bm25": 1,
+      "hybrid": 1,
+      "reranked": 1
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "embedding_mode": "minilm",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_fallback_reason": null,
+  "rerank_mode": "cross_encoder",
+  "cross_encoder_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "rerank_fallback_reason": null,
+  "context_k": 3,
+  "index": {
+    "count": 18,
+    "dimension": 384,
+    "max_norm_error": 1.1920928955078125e-07,
+    "max_text_length": 130,
+    "max_indexed_length": 142,
+    "text_chunks": 18,
+    "indexed_chunks": 18,
+    "corpus_sha256": "d406d0760cef5f2c0caa5623fb509024dc69623d4ad6c3f9b8248827d8a1ee14"
+  },
+  "threshold": 0.25,
+  "best_retriever": "reranked"
+}

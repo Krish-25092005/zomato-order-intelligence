@@ -1,0 +1,10 @@
+[
+  {"question":"Do you deliver food to London?", "domain":"near"},
+  {"question":"Can I order a birthday cake with a custom photograph?", "domain":"near"},
+  {"question":"What is the maximum number of restaurants in a group order?", "domain":"near"},
+  {"question":"How can I earn airline miles on food orders?", "domain":"near"},
+  {"question":"What is the capital of France?", "domain":"far"},
+  {"question":"How do I solve a quadratic equation?", "domain":"far"},
+  {"question":"Why does the Moon have phases?", "domain":"far"},
+  {"question":"Who invented the printing press?", "domain":"far"}
+]
