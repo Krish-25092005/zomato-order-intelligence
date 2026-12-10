@@ -1,0 +1,5 @@
+{
+  "llm_backend": "qwen",
+  "llm_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "llm_fallback_reason": null
+}

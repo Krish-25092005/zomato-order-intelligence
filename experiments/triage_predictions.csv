@@ -1,0 +1,101 @@
+ticket_id,text,category,zero_shot,few_shot
+111,change my phone number please help,account,payment_failure,account
+420,an item is missing from my bag,wrong_item,wrong_item,wrong_item
+566,an item is missing from my bag this is the third time,wrong_item,wrong_item,wrong_item
+78,how do I get a refund for cancelled order please help,refund,refund,refund
+182,refund not received yet very disappointed,refund,refund,refund
+285,want to delete my account this is the third time,account,account,account
+11,you sent the wrong order very disappointed,wrong_item,wrong_item,wrong_item
+470,refund not received yet please help,refund,refund,refund
+79,need reimbursement for the order this is the third time,refund,payment_failure,refund
+350,change my phone number urgent,account,payment_failure,account
+56,received a different dish this is the third time,wrong_item,wrong_item,wrong_item
+119,change my phone number,account,account,account
+110,rider has not reached yet,delivery_delay,delivery_delay,account
+589,card declined but amount debited this is the third time,payment_failure,payment_failure,payment_failure
+370,refund not received yet,refund,refund,refund
+235,half of the items are missing please help,wrong_item,wrong_item,wrong_item
+31,charged two times for one order order placed yesterday,payment_failure,payment_failure,payment_failure
+213,food arrived after an hour order placed yesterday,delivery_delay,delivery_delay,delivery_delay
+185,wallet balance deducted without order order placed yesterday,payment_failure,payment_failure,payment_failure
+87,still waiting for my order since long this is the third time,delivery_delay,delivery_delay,delivery_delay
+3,need reimbursement for the order this is the third time,refund,payment_failure,refund
+588,payment failed twice on UPI urgent,payment_failure,payment_failure,payment_failure
+536,change my phone number,account,account,account
+597,wallet balance deducted without order this is the third time,payment_failure,account,payment_failure
+369,delivery time keeps increasing order placed yesterday,delivery_delay,delivery_delay,delivery_delay
+540,update my saved address,account,account,account
+73,charged two times for one order urgent,payment_failure,payment_failure,payment_failure
+136,charged two times for one order please help,payment_failure,payment_failure,payment_failure
+557,pizza was soggy and undercooked this is the third time,food_quality,food_quality,food_quality
+438,money was deducted but order failed order placed yesterday,payment_failure,payment_failure,payment_failure
+596,my order has someone else's food order placed yesterday,wrong_item,wrong_item,wrong_item
+164,my order is very late please help,delivery_delay,delivery_delay,delivery_delay
+83,my order has someone else's food,wrong_item,wrong_item,wrong_item
+258,how do I get a refund for cancelled order order placed yesterday,refund,refund,refund
+193,my order is very late please help,delivery_delay,delivery_delay,delivery_delay
+454,wallet balance deducted without order,payment_failure,account,payment_failure
+133,you sent the wrong order order placed yesterday,wrong_item,wrong_item,wrong_item
+516,biryani tasted bad and smelled off very disappointed,food_quality,wrong_item,food_quality
+442,OTP not coming to my number,account,payment_failure,account
+276,found a hair in my food please help,food_quality,wrong_item,food_quality
+365,wallet balance deducted without order please help,payment_failure,payment_failure,payment_failure
+30,charged two times for one order very disappointed,payment_failure,payment_failure,payment_failure
+507,card declined but amount debited please help,payment_failure,payment_failure,payment_failure
+571,card declined but amount debited please help,payment_failure,payment_failure,payment_failure
+25,card declined but amount debited very disappointed,payment_failure,payment_failure,payment_failure
+183,card declined but amount debited urgent,payment_failure,payment_failure,payment_failure
+474,how do I get a refund for cancelled order urgent,refund,refund,refund
+105,change my phone number please help,account,payment_failure,account
+64,I want my money back very disappointed,refund,delivery_delay,refund
+491,received a different dish urgent,wrong_item,delivery_delay,wrong_item
+246,the food was cold and stale order placed yesterday,food_quality,wrong_item,food_quality
+249,found a hair in my food,food_quality,wrong_item,wrong_item
+102,found a hair in my food order placed yesterday,food_quality,wrong_item,food_quality
+556,pizza was soggy and undercooked this is the third time,food_quality,food_quality,food_quality
+592,refund not received yet very disappointed,refund,refund,refund
+357,half of the items are missing,wrong_item,wrong_item,wrong_item
+210,pizza was soggy and undercooked,food_quality,wrong_item,food_quality
+166,refund not received yet urgent,refund,refund,refund
+138,cannot log in to my account this is the third time,account,account,account
+196,please refund the amount for this order order placed yesterday,refund,refund,refund
+77,found a hair in my food please help,food_quality,wrong_item,food_quality
+177,wallet balance deducted without order very disappointed,payment_failure,payment_failure,payment_failure
+330,please refund the amount for this order very disappointed,refund,refund,refund
+537,still waiting for my order since long order placed yesterday,delivery_delay,delivery_delay,delivery_delay
+549,my order has someone else's food this is the third time,wrong_item,wrong_item,wrong_item
+71,pizza was soggy and undercooked this is the third time,food_quality,food_quality,food_quality
+562,rider has not reached yet urgent,delivery_delay,delivery_delay,delivery_delay
+590,an item is missing from my bag,wrong_item,wrong_item,wrong_item
+82,pizza was soggy and undercooked order placed yesterday,food_quality,wrong_item,food_quality
+317,pizza was soggy and undercooked please help,food_quality,food_quality,food_quality
+305,food arrived after an hour order placed yesterday,delivery_delay,delivery_delay,delivery_delay
+7,received a different dish order placed yesterday,wrong_item,wrong_item,wrong_item
+424,my order is very late this is the third time,delivery_delay,delivery_delay,delivery_delay
+375,very oily and poor quality food this is the third time,food_quality,wrong_item,food_quality
+430,card declined but amount debited this is the third time,payment_failure,payment_failure,payment_failure
+538,cannot log in to my account this is the third time,account,account,account
+313,my order is very late very disappointed,delivery_delay,delivery_delay,delivery_delay
+239,my order has someone else's food this is the third time,wrong_item,wrong_item,wrong_item
+560,my order is very late this is the third time,delivery_delay,delivery_delay,delivery_delay
+433,charged two times for one order,payment_failure,payment_failure,payment_failure
+287,an item is missing from my bag,wrong_item,wrong_item,wrong_item
+427,an item is missing from my bag urgent,wrong_item,delivery_delay,wrong_item
+599,charged two times for one order urgent,payment_failure,payment_failure,payment_failure
+362,want to delete my account,account,account,account
+74,an item is missing from my bag order placed yesterday,wrong_item,wrong_item,wrong_item
+40,cannot log in to my account please help,account,account,account
+156,my order is very late please help,delivery_delay,delivery_delay,delivery_delay
+219,card declined but amount debited order placed yesterday,payment_failure,payment_failure,payment_failure
+371,card declined but amount debited,payment_failure,payment_failure,payment_failure
+211,still waiting for my order since long order placed yesterday,delivery_delay,delivery_delay,delivery_delay
+236,delivery time keeps increasing very disappointed,delivery_delay,delivery_delay,delivery_delay
+547,change my phone number very disappointed,account,payment_failure,payment_failure
+61,card declined but amount debited very disappointed,payment_failure,payment_failure,payment_failure
+301,wallet balance deducted without order order placed yesterday,payment_failure,payment_failure,payment_failure
+260,my order is very late very disappointed,delivery_delay,delivery_delay,delivery_delay
+281,very oily and poor quality food please help,food_quality,wrong_item,food_quality
+229,my order has someone else's food urgent,wrong_item,delivery_delay,wrong_item
+12,my order is very late urgent,delivery_delay,delivery_delay,delivery_delay
+413,rider has not reached yet order placed yesterday,delivery_delay,delivery_delay,delivery_delay
+84,biryani tasted bad and smelled off this is the third time,food_quality,wrong_item,food_quality
