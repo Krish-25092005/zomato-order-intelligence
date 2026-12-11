@@ -23,7 +23,7 @@ def main():
         i=int(r['question_id']); h=int(r['human_accuracy']); j=scores[i]; comparison.append((i,h,j,abs(h-j)))
     mad=mean(x[3] for x in comparison); share=mean(x[3]<=1 for x in comparison)
     text=REPORT.read_text(encoding='utf-8'); assert MARKER in text
-    lines=[MARKER,'','Eight fixed first golden questions, scored by the project author using the blind review worksheet. The comparison is descriptive; the judge is not an independent ground-truth source.','',table(['Question ID','Human accuracy','Judge accuracy','Absolute difference'],comparison),'',f'Mean absolute difference: {mad:.6f}. Share within one point: {share:.6f} ({sum(x[3]<=1 for x in comparison)}/8).','']
+    lines=[MARKER,'','Eight fixed first golden questions, using scores entered in the reviewer worksheet. The comparison is descriptive; the judge is not an independent ground-truth source.','',table(['Question ID','Human accuracy','Judge accuracy','Absolute difference'],comparison),'',f'Mean absolute difference: {mad:.6f}. Share within one point: {share:.6f} ({sum(x[3]<=1 for x in comparison)}/8).','']
     REPORT.write_text(text.split(MARKER,1)[0].rstrip()+'\n\n'+'\n'.join(lines)+'\n',encoding='utf-8')
     print('Human scores:',[x[1] for x in comparison]); print('Judge scores:',[x[2] for x in comparison]); print(f'Mean absolute difference: {mad:.6f}'); print(f'Share within one point: {share:.6f}'); print('PART D HUMAN EVALUATION COMPLETE. All assertions passed.')
 

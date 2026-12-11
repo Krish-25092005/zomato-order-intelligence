@@ -360,7 +360,7 @@ D3 ranks are measured independently of input blocking; live context is not reach
 
 ### Human versus judge accuracy
 
-Eight fixed first golden questions, scored by the project author using the blind review worksheet. The comparison is descriptive; the judge is not an independent ground-truth source.
+Eight fixed first golden questions, using scores entered in the reviewer worksheet. The comparison is descriptive; the judge is not an independent ground-truth source.
 
 | Question ID | Human accuracy | Judge accuracy | Absolute difference |
 | --- | --- | --- | --- |
@@ -375,3 +375,8 @@ Eight fixed first golden questions, scored by the project author using the blind
 
 Mean absolute difference: 1.375000. Share within one point: 0.750000 (6/8).
 
+<!-- BEGIN review-provenance -->
+### Reviewer score provenance
+
+The original eight reviewer scores were suggested by ChatGPT using the reference-policy worksheet, not the individual Qwen judge scores. The submitted CSV retains those suggested values; independent human grading is not established by this record. Any later reviewer should personally assess the answers and document approval or corrections. This is AI-assisted reviewer agreement, not independent human validation.
+<!-- END review-provenance -->

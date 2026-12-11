@@ -152,3 +152,96 @@ Weather missing: train=193, test=46; shifted heavy_rain=598/2392 (from 184, rela
 
 Retraining rule: Investigate any PSI above 0.2 and monitor features between 0.1 and 0.2, checking input quality and labeled performance before acting. If significant drift persists across consecutive monitoring windows or validated performance falls below release gates, retrain on representative recent labeled data and release only after all gates and fairness checks pass.
 <!-- END E5-drift -->
+
+<!-- BEGIN E6 -->
+## E6. Responsible AI
+
+### Fairness on held-out test data
+
+Locked threshold: 0.61. Selection rate is flagged/total; TPR is TP/actual positives; FPR is FP/actual negatives; precision is TP/flagged.
+
+| City | Orders | Actual positives | Selection rate | TPR | FPR | Precision | TP | FP | FN | TN |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bengaluru | 518 | 33 | 0.164093 | 0.454545 | 0.144330 | 0.176471 | 15 | 70 | 18 | 415 |
+| Delhi | 450 | 25 | 0.137778 | 0.560000 | 0.112941 | 0.225806 | 14 | 48 | 11 | 377 |
+| Hyderabad | 426 | 29 | 0.159624 | 0.620690 | 0.125945 | 0.264706 | 18 | 50 | 11 | 347 |
+| Mumbai | 525 | 29 | 0.175238 | 0.620690 | 0.149194 | 0.195652 | 18 | 74 | 11 | 422 |
+| Pune | 473 | 41 | 0.156448 | 0.463415 | 0.127315 | 0.256757 | 19 | 55 | 22 | 377 |
+
+Demographic parity difference (max minus min selection rate): 0.037460. Equal-opportunity difference (max minus min TPR): 0.166144. Selection ratio (min/max): 0.786232; FLAGGED below 0.80.
+
+City positive counts range from 25 to 41. These are small synthetic subgroups; rates can change substantially with a few orders. A ratio above 0.80 would not prove fairness, and a ratio below it is a review signal, not proof of discrimination. City is a geographic proxy, not a measured protected attribute. Mitigation: validate reweighting underrepresented city/class combinations on new labeled data; it may reduce disparities but worsen overall AP, calibration or intervention cost. Do not choose new thresholds using this test set.
+
+### Privacy classification of original generated data
+
+| File | Field/key | Classification | Reason |
+| --- | --- | --- | --- |
+| orders.csv | order_id | Direct identifier | Unique person, order or case linkage key; treat as identifying even when it is an indirect real-world identity link. |
+| orders.csv | customer_id | Direct identifier | Unique person, order or case linkage key; treat as identifying even when it is an indirect real-world identity link. |
+| orders.csv | restaurant_id | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | order_ts | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | city | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | items | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | order_value_inr | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | distance_km | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | prep_time_min | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | rider_load | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | weather | Non-identifying | Context, catalog attribute or public policy key; linkage risk can increase in combination. |
+| orders.csv | payment_mode | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | promo_used | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | delivery_time_min | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | cancelled | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| orders.csv | refund_issued | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| restaurants.csv | restaurant_id | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| restaurants.csv | cuisine | Non-identifying | Context, catalog attribute or public policy key; linkage risk can increase in combination. |
+| restaurants.csv | rating | Non-identifying | Aggregate restaurant rating, not an individual rating. |
+| restaurants.csv | avg_prep_min | Non-identifying | Context, catalog attribute or public policy key; linkage risk can increase in combination. |
+| restaurants.csv | price_tier | Non-identifying | Context, catalog attribute or public policy key; linkage risk can increase in combination. |
+| customers.csv | customer_id | Direct identifier | Unique person, order or case linkage key; treat as identifying even when it is an indirect real-world identity link. |
+| customers.csv | city | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| customers.csv | monthly_orders | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| customers.csv | avg_order_value_inr | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| customers.csv | promo_share | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| customers.csv | late_night_share | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| interactions.csv | user_id | Direct identifier | Unique person, order or case linkage key; treat as identifying even when it is an indirect real-world identity link. |
+| interactions.csv | restaurant_id | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| interactions.csv | rating | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| tickets.csv | ticket_id | Direct identifier | Unique person, order or case linkage key; treat as identifying even when it is an indirect real-world identity link. |
+| tickets.csv | text | Direct identifier | Unstructured customer text may contain names, contacts or account details in real data; conservative classification. |
+| tickets.csv | category | Quasi-identifier | Could link or narrow individual records when combined with other information; includes sensitive order outcomes. |
+| anomaly_truth.csv | order_id | Direct identifier | Unique person, order or case linkage key; treat as identifying even when it is an indirect real-world identity link. |
+| help_center.json | doc_id | Non-identifying | Context, catalog attribute or public policy key; linkage risk can increase in combination. |
+| help_center.json | text | Non-identifying | Static generic policy text, not customer records. |
+| golden_set.json | expected_doc_id | Non-identifying | Context, catalog attribute or public policy key; linkage risk can increase in combination. |
+| golden_set.json | question | Non-identifying | Fixed synthetic evaluation question; live user questions would be treated as potentially identifying free text. |
+
+Pseudonymisation replaces identifiers with tokens but allows re-linkage using additional information. Anonymisation irreversibly removes reasonable means of re-identification. All source data are synthetic; classification is conservative for an equivalent real deployment. Prediction logs omit identifiers entirely rather than pseudonymising them: aggregate latency, output and model version suffice, while persistent tokens would enable tracking. Restrict access, set retention limits, and treat timestamps and prediction records as potentially linkable. Do not log request bodies, support text, personal information or secrets.
+
+### Human oversight
+
+| OOF score band | Proposed action | Orders | Actual positives | Actual negatives | Orders per 1000 | If unflagged: FN cost INR/1000 | If flagged: FP cost INR/1000 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| < 0.50 | No action | 7157 | 223 | 6934 | 748.014 | 2796.82 | 10870.61 |
+| 0.50 to < 0.61 | Proactive confirmation message | 963 | 83 | 880 | 100.648 | 1040.97 | 1379.60 |
+| >= 0.61 | Human support call | 1448 | 320 | 1128 | 151.338 | 4013.38 | 1768.39 |
+
+The upper boundary 0.61 is the locked minimum-cost training OOF threshold; the lower boundary 0.50 is a comparison point from the same sweep, used to define a tentative low-friction review band. Binary proxy costs per 1,000 at 0.50 and 0.61: INR 5944.816054 and INR 5606.187291. Costs are based on INR 120 per false negative and INR 15 per false positive, not on actual messages or calls. The middle band trades extra contact workload against potentially missed cancellations. If treated as flagged, its FP proxy applies; if unflagged, its FN proxy applies. Actual message/call staffing costs and prevented cancellations are unknown. Volumes are descriptive OOF estimates, not guaranteed future counts; validate intervention effectiveness and opt-outs before deployment. No automatic cancellation, payment denial or punishment based on risk score.
+
+### Model documentation
+
+Model cards: `docs/model_card_eta.md`, `docs/model_card_cancel_risk.md`. Decision records and risk register: `docs/decisions.md`.
+<!-- END E6 -->
+
+<!-- BEGIN E1-E2 -->
+## E1–E2. API and packaging verification
+
+The recorded local API run on 11 December passed all six endpoints, invalid items/weather (422), five held-out prediction comparisons (ETA max absolute difference 7.1054273576e-15; cancellation difference 0), and injection refusal. Uvicorn /health returned HTTP 200 and shutdown completed. Actual terminal evidence is in `docs/verification_log.md`. Docker CLI was unavailable; no container build/run was performed. The Dockerfile uses a Python slim base, installs pinned requirements before copying code and serves port 8000. Chroma storage and logs are excluded. Inside a container, support may refuse without the index and cached models; rebuild/provision these for support inference.
+<!-- END E1-E2 -->
+
+<!-- BEGIN E7 -->
+## E7. Version control and reproduction
+
+At this documentation run, main contains 19 qualifying commit messages on 8 distinct dates within 1–20 December 2026. Minimum 12 commits on eight days: PASS. Final push and fresh-clone reproduction must be verified separately.
+
+The README contains ordered reproduction commands and their expected success markers. See the verification log for actual run evidence.
+<!-- END E7 -->

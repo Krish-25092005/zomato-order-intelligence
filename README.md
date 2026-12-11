@@ -6,29 +6,7 @@ No real Zomato data, policies or systems are used.
 
 ## Status
 
-Part A — Data foundation and statistical audit: Complete.
-
-Part B, Stage 1 — Delivery-time (ETA) regression: Complete.
-ElasticNet achieved a 66.64% reduction in held-out test RMSE.
-
-Part B, Stage 2 — Cancellation risk classifier: Complete.
-Weighted XGBoost achieved a test PR-AUC of 0.334710
-with an optimized threshold of 0.61.
-
-Part B, Stage 3 — Neural network challenger: Complete.
-Weighted XGBoost remains the recommended serving model.
-
-Part B — Predictive modelling: Complete.
-
-Part C — Customer intelligence: Complete.
-Three customer segments were identified and collaborative
-filtering reduced held-out rating RMSE by 14.44%.
-
-Part D — AI support assistant: Implemented.
-The system includes local LLM inference, ticket triage,
-ChromaDB retrieval, RAG, guardrails and answer evaluation.
-
-Part E — Serving, MLOps and responsible AI: Pending.
+Parts A–E implemented. Local API, release gate demonstrations, monitoring, drift and model documentation are included. Final fresh-clone verification is pending. Docker execution was not tested. The support assistant is a synthetic experimental prototype, not production-ready.
 
 ## Environment and reproduction
 
@@ -574,3 +552,77 @@ not be directly joined to customers.csv.
 
 The recommender uses fallback predictions for sparse
 rating histories and unseen users.
+
+<!-- BEGIN E-final -->
+## Part E — Serving, MLOps and responsible AI
+
+The six FastAPI endpoints serve the two saved pipelines and the guarded local support assistant. The API and offline prediction agreement passed the 1e-9 tolerance on five complete held-out rows. Docker was unavailable on the development machine; its image is untested. Release gates, 200-request monitoring and the original/shifted drift comparisons are recorded in `reports/partE_serving_and_responsible_ai.md` and `docs/verification_log.md`.
+
+Fairness, privacy and proposed human oversight are in the Part E report; model cards and the risk register are under `docs/`. Cancellation scores are uncalibrated and must not trigger automatic cancellation or denial of service. The combined injection guard has high false positives; the small language model and judge can be unreliable. Reviewer score provenance is documented in the Part D report.
+
+## Complete reproduction from repository root
+
+Use Python 3.12 in a fresh virtual environment; run the following setup in PowerShell:
+
+```powershell
+python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip check
+$env:PYTHONPATH = "."
+```
+
+The free path uses local CPU Qwen2.5-0.5B-Instruct, MiniLM embeddings, the MS MARCO cross-encoder and ChromaDB; model downloads require network access on first use. No API key is required. Do not commit cached weights, ChromaDB storage, prediction logs or secrets. Run in a separate clone because the full reproduction regenerates reports, models and evaluation artifacts. The expected success markers below are not promises of bitwise identical LLM responses or latency on different environments.
+
+Run these commands in the listed order. Stop and investigate unexpected failures; the deliberate failure demo is the one expected non-zero exit. After the guardrail script, read the newly produced blind worksheet and enter actual reviewer scores before the human finalizer. Re-running the guardrail script resets the score CSV, so do not silently reuse prior scores for changed answers. Document AI assistance and reviewer provenance. If the judge fails after answers are saved, use `python scripts/partD_guardrails_eval.py --resume-judge` after resolving the error.
+
+
+| Command (run from root) | Expected result / marker |
+| --- | --- |
+| `python data/generate_data.py` | orders.csv rows: 12400; 12000 unique; 400 duplicates |
+| `python scripts/partA_clean_and_audit.py` | All post-cleaning assertions passed; 11960 clean rows |
+| `python scripts/partB_feature_checks.py` | Feature leakage, missing values and full-rank checks passed. |
+| `python scripts/partB_eta.py --jobs 2` | TRAINING COMPLETE. No test data loaded or used. |
+| `python scripts/partB_eta_finalize.py` | FINAL REPORTING COMPLETE. No model selection used test data. |
+| `python scripts/partB_cancel.py` | TRAINING-ONLY COMPARISON COMPLETE. No test data loaded. |
+| `python scripts/partB_cancel_diagnostics.py` | CANCELLATION DIAGNOSTICS COMPLETE. All assertions passed. |
+| `python scripts/partB_neural.py` | NEURAL TRAINING COMPLETE. No test data loaded. |
+| `python scripts/partB_neural_finalize.py` | NEURAL FINAL COMPARISON COMPLETE. No retraining or threshold tuning performed. |
+| `python scripts/partC_segments_anomalies.py` | PART C TASKS 1–4 COMPLETE. All assertions passed. |
+| `python scripts/partC_recommender.py` | PART C TASK 5 COMPLETE. All assertions passed. |
+| `python scripts/partD_triage.py --backend qwen` | PART D TASK 1 COMPLETE. All assertions passed. |
+| `python scripts/partD_build_index.py` | INDEX BUILD COMPLETE. Dimension and unit-length assertions passed. |
+| `python scripts/partD_rag_eval.py` | PART D TASKS 2-4 COMPLETE. All assertions passed. |
+| `python scripts/partD_guardrails_eval.py` | PART D TASK 5 AND AUTOMATED TASK 6 COMPLETE. Human scoring remains pending. |
+| `python scripts/partD_human_finalize.py` | PART D HUMAN EVALUATION COMPLETE. All assertions passed. |
+| `python tests/api_checks.py` | ALL API CHECKS PASSED. |
+| `python -m mlops.pipeline_gates` | RELEASE PASS; exit status=0 |
+| `python -m mlops.pipeline_gates --fail-demo` | RELEASE FAIL; exit status=1 (intentional) |
+| `python scripts/partE_monitoring.py` | 200-REQUEST MONITORING PASSED; 20 sample JSON lines recorded in verification log. |
+| `python -m mlops.drift` | DRIFT CHECKS PASSED. Both comparison tables saved. |
+| `python scripts/partE_responsible_ai.py` | RESPONSIBLE AI COMPLETE. All assertions passed. |
+| `python scripts/partE_finalize_docs.py` | FINAL DOCUMENTATION CHECKS PASSED. |
+
+Run the API locally after rebuilding the Chroma index:
+
+```powershell
+$env:PYTHONPATH = "."
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open `/docs` on localhost port 8000 for Swagger, or call `/health` and `/info`. The six routes are `/`, `/health`, `/info`, `/predict/eta`, `/predict/cancel-risk`, `/support/ask`. The Dockerfile is included but container execution is not verified. Without cached model weights and the rebuilt index, container support can refuse rather than fabricate answers.
+
+### Repository layout
+
+- `data/`: original generator, generated files and split datasets.
+- `src/`: cleaning, features and statistical audit.
+- `scripts/`: ordered training, evaluation and documentation entry points.
+- `models/`: saved ETA and cancellation pipelines, locked threshold and MLP checkpoint.
+- `experiments/`: search logs, OOF predictions, threshold sweeps and support evaluation.
+- `app/`, `guardrails/`, `prompts/`: API and support assistant.
+- `mlops/`, `tests/`: release gates, drift, monitoring and API assertions.
+- `reports/`, `docs/`: reports, model cards, decisions and verification evidence.
+
+This repository contains synthetic data and is a learning project. Fresh-clone verification is tracked separately.
+<!-- END E-final -->
