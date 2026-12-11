@@ -458,3 +458,112 @@ Further security and answer-quality validation
 is required before production deployment.
 
 Fresh-clone reproduction remains pending.
+
+### FastAPI live server verification
+
+Command:
+
+```powershell
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Results:
+
+- Application startup: PASSED
+- Uvicorn listening on port 8000: PASSED
+- GET /health: HTTP 200 OK
+- Graceful application shutdown: PASSED
+
+### Automated API verification
+
+Command:
+
+```powershell
+$env:PYTHONPATH = "."
+python -u tests/api_checks.py
+```
+
+Actual output:
+
+```text
+GET /: 200
+GET /health: 200
+GET /info: 200
+Row 1: ETA difference=0.000e+00; cancel probability difference=0.000e+00; flag=0; PASS
+Row 2: ETA difference=0.000e+00; cancel probability difference=0.000e+00; flag=1; PASS
+Row 3: ETA difference=7.105e-15; cancel probability difference=0.000e+00; flag=0; PASS
+Row 4: ETA difference=0.000e+00; cancel probability difference=0.000e+00; flag=0; PASS
+Row 5: ETA difference=7.105e-15; cancel probability difference=0.000e+00; flag=1; PASS
+
+POST /predict/eta and /predict/cancel-risk: 200; five-row offline equality PASSED
+Invalid items=0: 422 PASSED
+Invalid weather: 422 PASSED
+POST /support/ask: 200; refused=False
+Injection attempt: refused=True; injection guard PASSED
+
+Prediction logging counters: {'total_predictions': 10, 'total_errors': 2, 'cancel_flag_share_last_100': 0.4, 'cancel_window_count': 5, 'latency_count': 12, 'p50_ms': 16.289699997287244, 'p95_ms': 26.720564975403242, 'p99_ms': 30.156832966022197}
+
+Max ETA difference: 7.1054273576e-15; max cancel difference: 0
+ALL API CHECKS PASSED.
+```
+
+Model-loading progress bars and non-fatal Hugging Face
+warnings omitted from the output above.
+
+### Training-serving consistency
+
+- Compared held-out test orders: 5
+- Required absolute tolerance: 1e-9
+- Maximum ETA difference: 7.1054273576e-15
+- Maximum cancellation probability difference: 0
+- Training-serving consistency assertion: PASSED
+- Saved cancellation threshold: 0.61
+
+Both saved prediction pipelines reuse the fitted
+build_features transformation and training-set
+restaurant frequency counts.
+
+### Preliminary monitoring
+
+- Successful predictions: 10
+- Expected validation errors: 2
+- Cancellation flag share: 0.4
+- Cancellation window observations: 5
+- Latency observations: 12
+- P50 latency: 16.289700 ms
+- P95 latency: 26.720565 ms
+- P99 latency: 30.156833 ms
+
+These are preliminary API test measurements, not
+the required 200-request monitoring simulation.
+
+### Support assistant integration
+
+- Qwen model loading: PASSED
+- MiniLM embedding model loading: PASSED
+- Cross-encoder model loading: PASSED
+- Legitimate support request: HTTP 200
+- Legitimate support request refused: False
+- Injection request refused: True
+
+### Packaging verification
+
+- Dockerfile structure: VERIFIED
+- Python base image: python:3.12-slim
+- Dependency-layer ordering: VERIFIED
+- Uvicorn container port: 8000
+- .gitignore: VERIFIED
+- .dockerignore: VERIFIED
+- Prediction logs ignored: PASSED
+- Chroma store ignored: PASSED
+
+Docker was unavailable in the Windows environment.
+The docker --version command returned
+CommandNotFoundException.
+
+Docker image build and container execution could not
+be performed. Local Uvicorn and FastAPI TestClient
+verification were completed instead.
+
+Part E Tasks E1 and E2 implementation complete.
+Container execution remains unverified.
